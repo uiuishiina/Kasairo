@@ -13,6 +13,10 @@ namespace Assets.Scripts.Game.GameUI.Score
        　private int ScorePoint = 0;
 
         /// <summary>
+        /// 外部から合計スコアを取得する用
+        /// </summary>
+        public int GetScorePoint => ScorePoint;
+        /// <summary>
         /// 表示内容を変える事を伝えるイベント
         /// </summary>
         public event Action<int> ScoreChangeEvent;
