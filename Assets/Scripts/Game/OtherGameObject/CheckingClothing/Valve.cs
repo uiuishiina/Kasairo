@@ -1,13 +1,14 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 {
     public class Valve : OtherObject
     {
-        [SerializeField] private PrimaryColorState colorState;
-        public override void ObjectAction(PrimaryColorState color)
+        [SerializeField] private UnityEvent func = null;
+        public override void ObjectAction(OwnedClothing myclothe)
         {
-
+            func.Invoke();
         }
 
     }

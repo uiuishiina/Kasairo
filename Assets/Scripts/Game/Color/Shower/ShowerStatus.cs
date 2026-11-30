@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class ShowerColor : MonoBehaviour
+public class ShowerStatus : MonoBehaviour
 {
     /// <summary>
     /// シャワーの色

@@ -11,18 +11,18 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
     {
         [SerializeField] float DebuffTime = 0;//playerの移動速度が下がる時間
 
-        ShowerColor ShowerColor;
+        ShowerStatus ShowerStatus;
         ParticleSystem _particleSystem;
 
         void Start()
         {
-            ShowerColor = GetComponent<ShowerColor>();
+            ShowerStatus = GetComponent<ShowerStatus>();
             _particleSystem = GetComponentInChildren<ParticleSystem>();
 
             var renderer = _particleSystem.GetComponent<ParticleSystemRenderer>();
 
             Material material = renderer.material;
-            material.color = StaticColorManager.Instance_.ColorSettings[(ColorState)ShowerColor.CurrentColor];
+            material.color = StaticColorManager.Instance_.ColorSettings[(ColorState)ShowerStatus.CurrentColor];
         }
 
         void OnTriggerEnter(Collider other)
@@ -42,14 +42,14 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
                 }
 
                 Debug.Log("服Model 所持済み");
-                if (ShowerColor.CurrentColor == PrimaryColorState.None)
+                if (ShowerStatus.CurrentColor == PrimaryColorState.None)
                 {
                     Cloth.ClearShower();
                     Debug.Log("Clear Shower");
                 }
                 else
                 {
-                    Cloth.ShowerEnter(ShowerColor.CurrentColor);
+                    Cloth.ShowerEnter(ShowerStatus.CurrentColor);
                     Debug.Log("Paint Shower");
                 }
             }
