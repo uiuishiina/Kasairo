@@ -87,10 +87,10 @@ namespace Assets.Scripts.Game.GameSystem
             ///
             Sprite s = newOrder.CurrentClothingType switch
             {
-                ClothingType.Hat => Hat,
+                ClothingType.Hoodie => Hat,
                 ClothingType.Shirt => Shirt,
-                ClothingType.Pants => Pants,
-                ClothingType.Shoes => Shoes,
+                ClothingType.Skirt => Pants,
+                ClothingType.Pants => Shoes,
             };
 
             Material m = newOrder.PaintedColor switch {

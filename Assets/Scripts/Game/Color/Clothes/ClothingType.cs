@@ -4,8 +4,10 @@
 public enum ClothingType
 {
     None,
-    Hat,
+    Hoodie,
     Shirt,
+    Skirt,
     Pants,
-    Shoes
+    Gloves
+
 }
