@@ -1,9 +1,9 @@
-using UnityEngine;
+﻿using UnityEngine;
 
-public class ValveAction : MonoBehaviour
+public static class ValveAction
 {
-    public void OnShower(ShowerStatus showerStatus)
+    static public void OnShower(ShowerStatus showerStatus)
     {
-        showerStatus.CurrentColor;
+        showerStatus.ToggleShower();
     }
 }
