@@ -2414,6 +2414,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2854391750305036665, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2854391750305036665, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2854391750305036665, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2854391750305036665, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: ed60cc868ec081b4c89c8742a214b5b7, type: 2}
+    - target: {fileID: 2932505160409624729, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: 05dc000ad5dcd90428bd812f2303a299, type: 2}
     - target: {fileID: 3397710345277597595, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
       propertyPath: SetColor.Array.size
       value: 2
@@ -2522,6 +2542,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7244112032579525550, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: e2083dbe78061d84997707411c877cd7, type: 2}
+    - target: {fileID: 9070330260976891177, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: cb12c782669905441811c4b31e54ebd9, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 6738403696913950542, guid: f9fed8fdc5430234a9b0416761f4552e, type: 3}
