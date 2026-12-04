@@ -27,12 +27,7 @@ public class PlayerMoveInput : MonoBehaviour
 
     PlayerInputController PlayerInput;
 
-    /// <summary>
-    /// PlayerInputControllerの中の変数を参照するための変数
-    /// </summary>
-    public PlayerInputController PlayerInputController => PlayerInput;
-
-    PlayerJumpInput JumpInput;
+    public PlayerJumpInput JumpInput;
     void Start()
     {
         //Rigidbodyの取得
@@ -43,15 +38,6 @@ public class PlayerMoveInput : MonoBehaviour
 
         // JumpInputのコンストラクタ
         JumpInput = new PlayerJumpInput(Body, this, rb, PlayerInput.GetPlayerRange);
-
-        // JumpActionのイベント登録
-        PlayerInput.OnJump += JumpInput.Jump;
-    }
-
-    void OnDestroy()
-    {
-        // JumpActionのイベント解除
-        PlayerInput.OnJump -= JumpInput.Jump;
     }
     void FixedUpdate()
     {

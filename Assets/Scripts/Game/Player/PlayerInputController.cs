@@ -12,15 +12,6 @@ namespace Assets.Scripts.Game.Player
     [RequireComponent(typeof(Collider), (typeof(Rigidbody)))]
     public class PlayerInputController : MonoBehaviour
     {
-        /// <summary>
-        /// PlayerMoveInputにJumpInputの中の関数を登録してもらうためのイベント変数
-        /// </summary>
-        public event Action OnJump;
-        /// <summary>
-        /// UmrellaにJumpInputの中の関数を登録してもらうためのイベント変数
-        /// </summary>
-        public event Action OnUmbrella;
-
         [SerializeField] float PlayerRange = 5.0f;
         
         [Tooltip("回転するための体")]
@@ -54,6 +45,7 @@ namespace Assets.Scripts.Game.Player
 
         PlayerMoveInput MoveInput;
 
+        Umbrella UmbrellaInput;
         private void Start()
         {
             //InputActionの取得
@@ -93,12 +85,12 @@ namespace Assets.Scripts.Game.Player
 
         private void OnCallJumpAction(InputAction.CallbackContext cont)
         {
-            OnJump?.Invoke();
+            MoveInput?.JumpInput.Jump();
         }
 
         void Umbrella(InputAction.CallbackContext cont)
         {
-            OnUmbrella?.Invoke();
+            UmbrellaInput?.OnUmbrella();
         }
 
         private void OnDestroy()

@@ -47,7 +47,7 @@ public class PlayerBody : MonoBehaviour
         {
             Debug.Log("ïûModel èäéùçœÇ›");
 
-            if (other.gameObject.TryGetComponent(out Shower shower))
+            if (other.gameObject.TryGetComponent(out ShowerStatus shower))
             {
                 PrimaryColorState color = shower.CurrentColor;
 
@@ -62,6 +62,16 @@ public class PlayerBody : MonoBehaviour
                     Debug.Log("Paint Shower");
                 }
             }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if(other.gameObject.TryGetComponent<Shower>(out var shower))
+        {
+            int time = Mathf.RoundToInt(shower.Debuff) * 2;
+
+            MoveInput.ExitWaterDebuff(time);
         }
     }
 }

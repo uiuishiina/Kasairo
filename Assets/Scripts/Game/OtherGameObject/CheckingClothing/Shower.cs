@@ -15,13 +15,10 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 
         ShowerStatus ShowerStatus;
 
-        public PrimaryColorState CurrentColor => ShowerStatus.CurrentColor;
-
         ParticleSystem _particleSystem;
 
         void Start()
         {
-            ShowerStatus = GetComponent<ShowerStatus>();
             _particleSystem = GetComponentInChildren<ParticleSystem>();
 
             var renderer = _particleSystem.GetComponent<ParticleSystemRenderer>();
@@ -43,13 +40,6 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 
         void OnTriggerExit(Collider other)
         {
-            int time = Mathf.RoundToInt(DebuffTime) * 2;
-
-            if (other.gameObject.TryGetComponent<PlayerMoveInput>(out var player))
-            {
-                player.ExitWaterDebuff(time);
-            }
-
             DebuffTime = 0;
         }
     }

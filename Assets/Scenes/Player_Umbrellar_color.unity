@@ -717,6 +717,7 @@ GameObject:
   - component: {fileID: 979349474}
   - component: {fileID: 979349477}
   - component: {fileID: 979349476}
+  - component: {fileID: 979349478}
   m_Layer: 0
   m_Name: Shower
   m_TagString: Untagged
@@ -803,6 +804,21 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &979349478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979349473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14694e8d037008043bd262a3030f3e0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowerStatus
+  showerColor: 0
+  isShower: 0
+  cycleColorList: 010000000200000004000000
 --- !u!1 &2101060919
 GameObject:
   m_ObjectHideFlags: 0
@@ -892,7 +908,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.Player.PlayerInputController
   PlayerRange: 5
   Body: {fileID: 895409871}
-  IsUmbrella: 0
 --- !u!54 &2101060924
 Rigidbody:
   m_ObjectHideFlags: 0
