@@ -34,6 +34,7 @@ namespace Assets.Scripts.Game.GameUI.Result
         [SerializeField,Tooltip("タイトルシーンの名前")] string TitleSceneName;
         [SerializeField,Tooltip("ステージ選択シーンの名前")] string StageSceneName;
 
+        
         [Header("スコア区分")]
         [SerializeField, Tooltip("星1の区分")] int BadRating;
         [SerializeField, Tooltip("星2の区分")] int TureRating;

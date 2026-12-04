@@ -12,24 +12,42 @@ namespace Assets.Scripts.Game.GameUI.Pose
     public class PoseManager : MonoBehaviour
     {
         [SerializeField, Header("ポーズ画面")] GameObject Pose;
+        [SerializeField, Header("説明画面")] GameObject Exposition;
 
+        [Header("ボタン")]
+        [SerializeField, Tooltip("ポーズ画面を表示するボタン")]Button PoseTrueButton;
+        [SerializeField, Tooltip("ポーズ画面を非表示にするボタン")]Button PoseFalseButton;
+        [SerializeField, Tooltip("タイトルボタン")] Button TitleButton;
+        [SerializeField, Tooltip("説明画面を表示するボタン")]Button ExpositionTrueButton;
+        [SerializeField, Tooltip("説明画面を非表示にするボタン")]Button ExpositionFalseButton;
 
+        [Header("シーン名")]
+        [SerializeField] string TitleSceneName;
         [Header("テスト用")]
         [SerializeField] bool isPlaying;
-        [SerializeField]Button TestTrue;
-        [SerializeField]Button TestFalse;
 
         private void OnEnable()
         {
-            TestTrue.onClick.AddListener(PoseTrue);
-            TestFalse.onClick.AddListener(PoseFalse);
+            PoseTrueButton.onClick.AddListener(PoseTrue);
+            PoseFalseButton.onClick.AddListener(PoseFalse);
+            TitleButton.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(TitleSceneName));
+            ExpositionTrueButton.onClick.AddListener(() => Exposition.SetActive(true));
+            ExpositionFalseButton.onClick.AddListener(() => Exposition.SetActive(false));
         }
         private void OnDisable()
         {
-            TestTrue.onClick.RemoveAllListeners();
-            TestFalse.onClick.RemoveAllListeners();
+            PoseTrueButton.onClick.RemoveAllListeners();
+            PoseFalseButton.onClick.RemoveAllListeners();
+            TitleButton.onClick.RemoveAllListeners();
+            ExpositionTrueButton.onClick.RemoveAllListeners();
+            ExpositionFalseButton.onClick.RemoveAllListeners();
         }
 
+        void Start()
+        {
+            Pose.SetActive(false);
+            Exposition.SetActive(false);
+        }
         /// <summary>
         /// ポーズ画面の表示。タイムスケール、インプットアクションの切り替え
         /// </summary>
@@ -47,7 +65,6 @@ namespace Assets.Scripts.Game.GameUI.Pose
                 StaticInputManager.Instance_.ChangeActionMap(MapName.UI);
             }
         }
-
         /// <summary>
         /// ポーズ画面の非表示。タイムスケール、インプットアクションの切り替え
         /// </summary>
@@ -65,7 +82,6 @@ namespace Assets.Scripts.Game.GameUI.Pose
 
                 StaticInputManager.Instance_.ChangeActionMap(MapName.Player);
             }
-
         }
     }
 
