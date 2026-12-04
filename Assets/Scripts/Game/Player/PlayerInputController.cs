@@ -12,29 +12,11 @@ namespace Assets.Scripts.Game.Player
     [RequireComponent(typeof(Collider), (typeof(Rigidbody)))]
     public class PlayerInputController : MonoBehaviour
     {
-        /// <summary>
-        /// PlayerMoveInputにJumpInputの中の関数を登録してもらうためのイベント変数
-        /// </summary>
-        public event Action OnJump;
-
         [SerializeField] float PlayerRange = 5.0f;
-        
-        [Tooltip("回転するための体")]
-        [SerializeField] private Transform Body;
 
         [Header("入力設定")]
         //入力値の取得  
         Vector2 InputVer;
-
-        /// <summary>
-        /// 入力値の参照
-        /// </summary>
-        public Vector2 GetInputVer => InputVer;
-
-        /// <summary>
-        /// Playerの判定する範囲
-        /// </summary>
-        public float GetPlayerRange => PlayerRange;
 
         //InputAction
         private InputAction MoveAction;
@@ -43,9 +25,14 @@ namespace Assets.Scripts.Game.Player
 
         private InputAction JumpAction;
 
+        private InputAction UmbrellaAction;
+
         //-----Component取得-----
         PlayerAttackInput AttackInput;
 
+        PlayerMoveInput MoveInput;
+
+        Umbrella UmbrellaInput;
         private void Start()
         {
             //InputActionの取得
@@ -58,10 +45,19 @@ namespace Assets.Scripts.Game.Player
             MoveAction = StaticInputManager.Instance_.GetInputAction(
                           MapName.Player, "Move");
 
+            UmbrellaAction = StaticInputManager.Instance_.GetInputAction(
+                          MapName.Player, "Interact");
+
             var Cloth = this.GetComponent<OwnedClothing>();
+
+            var Body = transform.Find("Body");
 
             // AttackInputのコンストラクタ
             AttackInput = new PlayerAttackInput(Body, PlayerRange, Cloth);
+
+            MoveInput = GetComponent<PlayerMoveInput>();
+
+            UmbrellaInput = GetComponent<Umbrella>();
 
             //InputSystemのAttackのキーを押している間の処理にAttackInput.Attack関数を登録する
             AttackAction.performed += OnCallAttack;
@@ -69,6 +65,8 @@ namespace Assets.Scripts.Game.Player
             //InputSystemのJumpのキーを押したときの処理にOnJumpイベントを登録する(こちらはMoveInput側でOnJumpに登録してもらった関数を登録している)
             //JumpAction.performed += _ => OnJump?.Invoke();
             JumpAction.performed += OnCallJumpAction;
+
+            UmbrellaAction.started += Umbrella;
         }
 
         private void OnCallAttack(InputAction.CallbackContext cont)
@@ -78,13 +76,19 @@ namespace Assets.Scripts.Game.Player
 
         private void OnCallJumpAction(InputAction.CallbackContext cont)
         {
-            OnJump?.Invoke();
+            MoveInput?.JumpInput.Jump();
+        }
+
+        void Umbrella(InputAction.CallbackContext cont)
+        {
+            UmbrellaInput?.OnUmbrella();
         }
 
         private void OnDestroy()
         {
             AttackAction.performed -= OnCallAttack;
             JumpAction.performed -= OnCallJumpAction;
+            UmbrellaAction.started -= Umbrella;
         }
 
         void Update()
@@ -94,6 +98,11 @@ namespace Assets.Scripts.Game.Player
             {
                 InputVer = MoveAction.ReadValue<Vector2>();
             }
+        }
+
+        void FixedUpdate()
+        {
+            MoveInput.Move(InputVer);
         }
     }
 }
