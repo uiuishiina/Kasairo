@@ -41,11 +41,9 @@ public class PlayerBody : MonoBehaviour
         if (!init||Umbrella.IsUmbrella) return;
 
         MoveInput.EnterWaterDebuff();
-        Debug.Log("ë¨ìxí·â∫");
 
         if(OwnedClothing.Model != null)
         {
-            Debug.Log("ïûModel èäéùçœÇ›");
 
             if (other.gameObject.TryGetComponent(out ShowerStatus shower))
             {
@@ -54,12 +52,10 @@ public class PlayerBody : MonoBehaviour
                 if (color == PrimaryColorState.None)
                 {
                     OwnedClothing.ClearShower();
-                    Debug.Log("Clear Shower");
                 }
                 else
                 {
                     OwnedClothing.ShowerEnter(color);
-                    Debug.Log("Paint Shower");
                 }
             }
         }

@@ -7,6 +7,8 @@ using System.Collections;
 /// </summary>
 public class PlayerMoveInput : MonoBehaviour
 {
+    [SerializeField] float PlayerRange = 5.0f;
+
     Coroutine DebuffCoroutine;
 
     //回転するための体
@@ -25,32 +27,21 @@ public class PlayerMoveInput : MonoBehaviour
     //-----Component取得-----
     Rigidbody rb;
 
-    PlayerInputController PlayerInput;
-
     public PlayerJumpInput JumpInput;
     void Start()
     {
         //Rigidbodyの取得
         rb = GetComponent<Rigidbody>();
 
-        //PlayerInputControllerの取得
-        PlayerInput = GetComponent<PlayerInputController>();
-
         // JumpInputのコンストラクタ
-        JumpInput = new PlayerJumpInput(Body, this, rb, PlayerInput.GetPlayerRange);
-    }
-    void FixedUpdate()
-    {
-        if (JumpInput.IsJump) return;
-
-        //動作処理
-        Move(PlayerInput.GetInputVer);
+        JumpInput = new PlayerJumpInput(Body, this, rb, PlayerRange);
     }
     /// <summary>
     /// 移動,回転処理
     /// </summary>
-    void Move(Vector2 input)
+    public void Move(Vector2 input)
     {
+        if (JumpInput.IsJump) return;
         //移動
         var move = CalculateMove(input);
 

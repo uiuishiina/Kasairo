@@ -12,6 +12,5 @@ public class Umbrella : MonoBehaviour
     public void OnUmbrella()
     {
         IsUmbrella = !IsUmbrella;
-        Debug.Log(IsUmbrella);
     }
 }

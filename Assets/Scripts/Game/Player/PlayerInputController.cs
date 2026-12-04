@@ -13,23 +13,10 @@ namespace Assets.Scripts.Game.Player
     public class PlayerInputController : MonoBehaviour
     {
         [SerializeField] float PlayerRange = 5.0f;
-        
-        [Tooltip("回転するための体")]
-        [SerializeField] private Transform Body;
 
         [Header("入力設定")]
         //入力値の取得  
         Vector2 InputVer;
-
-        /// <summary>
-        /// 入力値の参照
-        /// </summary>
-        public Vector2 GetInputVer => InputVer;
-
-        /// <summary>
-        /// Playerの判定する範囲
-        /// </summary>
-        public float GetPlayerRange => PlayerRange;
 
         //InputAction
         private InputAction MoveAction;
@@ -63,10 +50,14 @@ namespace Assets.Scripts.Game.Player
 
             var Cloth = this.GetComponent<OwnedClothing>();
 
+            var Body = transform.Find("Body");
+
             // AttackInputのコンストラクタ
             AttackInput = new PlayerAttackInput(Body, PlayerRange, Cloth);
 
             MoveInput = GetComponent<PlayerMoveInput>();
+
+            UmbrellaInput = GetComponent<Umbrella>();
 
             //InputSystemのAttackのキーを押している間の処理にAttackInput.Attack関数を登録する
             AttackAction.performed += OnCallAttack;
@@ -107,6 +98,11 @@ namespace Assets.Scripts.Game.Player
             {
                 InputVer = MoveAction.ReadValue<Vector2>();
             }
+        }
+
+        void FixedUpdate()
+        {
+            MoveInput.Move(InputVer);
         }
     }
 }
