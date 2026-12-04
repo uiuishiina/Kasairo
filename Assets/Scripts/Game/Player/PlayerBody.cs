@@ -1,8 +1,11 @@
 using Assets.Scripts.Game.OtherGameObject.CheckingClothing;
+using Assets.Utility.Time;
 using UnityEngine;
 [RequireComponent(typeof(OwnedClothing), typeof(Umbrella), typeof(PlayerMoveInput))]
 public class PlayerBody : MonoBehaviour
 {
+    [SerializeField] float DebuffTime = 0;//player‚ÌˆÚ“®‘¬“x‚ª‰º‚ª‚éŽžŠÔ
+
     OwnedClothing OwnedClothing = null;
 
     Umbrella Umbrella = null;
@@ -61,13 +64,24 @@ public class PlayerBody : MonoBehaviour
         }
     }
 
-    private void OnTriggerExit(Collider other)
+    void OnTriggerStay(Collider other)
     {
-        if(other.gameObject.TryGetComponent<Shower>(out var shower))
+        if (DebuffTime >= 5)
         {
-            int time = Mathf.RoundToInt(shower.Debuff) * 2;
-
-            MoveInput.ExitWaterDebuff(time);
+            DebuffTime = 5;
         }
+        else
+        {
+            DebuffTime += GameTime.FixedDeltaTime;
+        }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        int time = Mathf.RoundToInt(DebuffTime) * 2;
+
+        MoveInput.ExitWaterDebuff(time);
+
+        DebuffTime = 0;
     }
 }

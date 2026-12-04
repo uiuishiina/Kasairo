@@ -9,10 +9,6 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
     /// </summary>
     public class Shower : CheckClothingObject
     {
-        [SerializeField] float DebuffTime = 0;//playerの移動速度が下がる時間
-
-        public float Debuff => DebuffTime;
-
         ShowerStatus ShowerStatus;
 
         ParticleSystem _particleSystem;
@@ -25,22 +21,6 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 
             Material material = renderer.material;
             material.color = StaticColorManager.Instance_.ColorSettings[(ColorState)ShowerStatus.CurrentColor];
-        }
-        void OnTriggerStay(Collider other)
-        {
-            if (DebuffTime >= 5)
-            {
-                DebuffTime = 5;
-            }
-            else
-            {
-                DebuffTime += GameTime.FixedDeltaTime;
-            }
-        }
-
-        void OnTriggerExit(Collider other)
-        {
-            DebuffTime = 0;
         }
     }
 }
