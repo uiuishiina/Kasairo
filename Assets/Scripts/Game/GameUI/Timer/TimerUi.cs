@@ -9,7 +9,7 @@ namespace Assets.Scripts.Game.GameUI.Timer
     /// </summary>
     public class TimerUi : MonoBehaviour
     {
-        private Text TimeText = null;
+        [SerializeField]private Text TimeText = null;
 
         //  Buildで呼ばれていないためコメントアウト
         private void OnValidate()
@@ -28,7 +28,7 @@ namespace Assets.Scripts.Game.GameUI.Timer
             GameUiManager.Instance_.TimerManager.TimerChangeEvent -= UpdateText;
         }
         /// <summary>
-        /// タイマーのUI更新
+        /// タイマーのUI更新(イベント登録)
         /// </summary>
         /// <param name="timer"></param>
         private void UpdateText(float timer)

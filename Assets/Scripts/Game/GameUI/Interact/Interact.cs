@@ -54,13 +54,7 @@ namespace Assets.Scripts.Game.GameUI.Interact
             }
             return true;
         }
-        /// <summary>
-        /// タンスから取れた服の表示
-        /// </summary>
-        public void GetClothing()
-        {
 
-        }
 
         /// <summary>
         /// 机に置かれている服の種類

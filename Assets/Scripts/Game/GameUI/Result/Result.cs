@@ -14,23 +14,25 @@ namespace Assets.Scripts.Game.GameUI.Result
         /// ゲームUIマネージャー
         /// </summary>
         private GameUI.GameUiManager GameUiManager_;
+        [Header("スコア")]
+        [SerializeField]Text ScoreText;
 
-        [SerializeField]Text ScoreText;//合計スコア表示用テキスト
-        [SerializeField,Header("星のイラスト表示用")]Image[] RatingImage;//評価に応じた星
-        [SerializeField, Header("星のイラスト")] Sprite ActiveStar;
-        [SerializeField, Header("星のイラストのアウトライン")] Sprite InActiveStar;
+        [Header("評価")]
+        [SerializeField,Tooltip("星のイラスト表示用")]Image[] RatingImage;//評価に応じた星
+        [SerializeField, Tooltip("星のイラストデータ")] Sprite ActiveStar;
+        [SerializeField, Tooltip("星のイラストのアウトラインデータ")] Sprite InActiveStar;
 
-        [SerializeField,Header("キャラクターのイメージ")]Sprite[] CharactorSprite;
-        [SerializeField,Header("表示用イメージ")]Image CharactorImage;
+        [Header("キャラクター")]
+        [SerializeField, Tooltip("キャラクターデータ")]Sprite[] CharactorSprite;
+        [SerializeField, Tooltip("キャラクター表示用")]Image RatingCharactor;
 
-        [SerializeField,Header("リザルト用キャラクター")]Image RatingCharactor;
-        [SerializeField,Header("タイトルシーンへの遷移用ボタン")]Button TitleButton;//タイトルシーンへの遷移用
-        [SerializeField, Header("ステージ選択シーンへの遷移用ボタン")] Button StageSelect;//ステージ選択シーンへの遷移
+        [Header("ボタン")]
+        [SerializeField,Tooltip("タイトルシーンへの遷移用ボタン")]Button TitleButton;//タイトルシーンへの遷移用
+        [SerializeField, Tooltip("ステージ選択シーンへの遷移用ボタン")] Button StageSelect;//ステージ選択シーンへの遷移
 
-        [SerializeField,Header("タイトルシーンの名前")] string TitleSceneName;
-        [SerializeField,Header("ステージ選択シーンの名前")] string StageSceneName;
-
-        
+        [Header("シーン名")]
+        [SerializeField,Tooltip("タイトルシーンの名前")] string TitleSceneName;
+        [SerializeField,Tooltip("ステージ選択シーンの名前")] string StageSceneName;
 
         [Header("スコア区分")]
         [SerializeField, Tooltip("星1の区分")] int BadRating;
@@ -43,7 +45,7 @@ namespace Assets.Scripts.Game.GameUI.Result
             StageSelect.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(StageSceneName));
 
             
-            ShowResult();//スコアと評価の表示
+            ShowResult();//リザルトの表示
 
         }
 
@@ -86,30 +88,32 @@ namespace Assets.Scripts.Game.GameUI.Result
         /// </summary>
         void ShowResult()
         {
+            //実際のスコア
             //ScoreText.text = GameUiManager_.ScoreManager.GetScorePoint.ToString();
-
+            //テスト用スコア
             ScoreText.text = testscore.ToString();
 
             int starCount = CalculateStars();
 
+            //キャラクターの表示
             switch (starCount)
             {
                 case 3:
-                    CharactorImage.sprite = CharactorSprite[2];
+                    RatingCharactor.sprite = CharactorSprite[2];
                     break;
                 case 2:
-                    CharactorImage.sprite = CharactorSprite[1];
+                    RatingCharactor.sprite = CharactorSprite[1];
                     break;
                 case 1:
-                    CharactorImage.sprite = CharactorSprite[0];
+                    RatingCharactor.sprite = CharactorSprite[0];
                     break;
                 case 0:
-                    CharactorImage.sprite = CharactorSprite[0];
+                    RatingCharactor.sprite = CharactorSprite[0];
                     break;
             }
 
 
-
+            //評価の星の表示
             for (int i = 0; i < RatingImage.Length; i++)
             {
                 RatingImage[i].sprite =
