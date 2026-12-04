@@ -1,0 +1,48 @@
+// Each #kernel tells which function to compile; you can have many kernels
+#pragma kernel CSMain
+
+// Create a RenderTexture with enableRandomWrite flag and set it
+// with cs.SetTexture
+struct Vertex
+{
+    float3 position;
+    float3 normal;
+};
+
+RWStructuredBuffer<Vertex> vertices;
+
+int widthSegments;
+int heightSegments;
+
+float radius;
+float height;
+float time;
+float waveAmplitude;
+
+
+[numthreads(8,8,1)]
+void CSMain (uint3 id : SV_DispatchThreadID)
+{
+    if (id.x > widthSegments || id.y > heightSegments)
+        return;
+    
+    uint index = id.y * (widthSegments + 1) + id.x;
+    
+    float u = (float) id.x / widthSegments;
+    float v = (float) id.y / heightSegments;
+    
+    float angle = u * 6.2831853;
+    
+    float wave = sin(v * 12.0 - time * 3.0 + angle * 2.0);
+    
+    float r = radius + wave * waveAmplitude;
+    
+    Vertex vertex;
+    
+    vertex.position = float3(cos(angle) * r, v * height, sin(angle) * r);
+    
+    vertex.normal = float3(cos(angle), 0, sin(angle));
+    
+    vertices[index] = vertex;
+    
+}
