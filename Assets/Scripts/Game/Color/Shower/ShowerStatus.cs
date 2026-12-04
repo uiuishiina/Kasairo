@@ -1,39 +1,68 @@
-ï»¿using UnityEngine;
+using UnityEngine;
 
 public class ShowerStatus : MonoBehaviour
 { 
-    // ã‚·ãƒ£ãƒ¯ãƒ¼ã®è‰²
+    //  ƒVƒƒƒ[‚ÌF
     [SerializeField] private PrimaryColorState showerColor;
 
-    //  ã‚·ãƒ£ãƒ¯ãƒ¼ã®ã‚ªãƒ³ã€ã‚ªãƒ•
+    //  ƒVƒƒƒ[‚ÌƒIƒ“AƒIƒt
     [SerializeField] private bool isShower = false;
+
+    //  zŠÂ‚·‚éƒVƒƒƒ[‚ÌF‚ÌƒŠƒXƒgi‡”Ô‚ğŒˆ‚ß‚é—pj
+    [SerializeField] private PrimaryColorState[] cycleColorList = {PrimaryColorState.Red, PrimaryColorState.Blue, PrimaryColorState.Yellow};
+
+    //  ƒVƒƒƒ[‚ÌF‚ÌƒŠƒXƒg‚ğ‰ñ‚·‚½‚ß‚Ì•Ï”
+    private int count = 0;
     
     /// <summary>
-    /// èª­ã¿å–ã‚Šå°‚ç”¨ã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£
+    /// “Ç‚İæ‚èê—p‚ÌƒvƒƒpƒeƒB
     /// </summary>
     public PrimaryColorState CurrentColor => showerColor;
 
     /// <summary>
-    /// èª­ã¿å–ã‚Šå°‚ç”¨ã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£
+    /// “Ç‚İæ‚èê—p‚ÌƒvƒƒpƒeƒB
     /// </summary>
     public bool IsShower => isShower;
 
     /// <summary>
-    /// ã‚·ãƒ£ãƒ¯ãƒ¼ã®è‰²ã‚’å¤‰ãˆã‚‹é–¢æ•°
-    /// </summary>
-    /// <param name="col">åŸºæœ¬è‰²ã®stateãŒå…¥ã‚‹</param>
-    public void ChangeShowerColor(PrimaryColorState col)
-    {
-        if (col is PrimaryColorState.Red or 
-            PrimaryColorState.Blue or 
-            PrimaryColorState.Yellow) showerColor = col;
-    }
-
-    /// <summary>
-    /// ã‚·ãƒ£ãƒ¯ãƒ¼ã®ã‚ªãƒ³ã€ã‚ªãƒ•åˆ‡ã‚Šæ›¿ãˆã®é–¢æ•°
+    /// ƒVƒƒƒ[‚ÌƒIƒ“AƒIƒtØ‚è‘Ö‚¦‚ÌŠÖ”
     /// </summary>
     public void ToggleShower()
     {
         isShower = !isShower;
+    }
+
+    /// <summary>
+    /// ƒVƒƒƒ[‚ÌF‚ğÔ‚É
+    /// </summary>
+    public void ChangeShowerColoRed()
+    {
+        showerColor = PrimaryColorState.Red;
+    }
+
+    /// <summary>
+    /// ƒVƒƒƒ[‚ÌF‚ğÂ‚É
+    /// </summary>
+    public void ChangeShowerColorBlue()
+    {
+        showerColor = PrimaryColorState.Blue;
+    }
+
+    /// <summary>
+    /// ƒVƒƒƒ[‚ÌF‚ğ‰©‚É
+    /// </summary>
+    public void ChangeShowerColorYellow()
+    {
+        showerColor = PrimaryColorState.Yellow;
+    }
+
+    /// <summary>
+    /// ƒVƒƒƒ[‚ÌF‚ğ‡”Ô‚É•Ï‚¦‚Ä‚¢‚­ŠÖ”
+    /// </summary>
+    public void CicleShowerColor()
+    {
+        count = count % cycleColorList.Length;
+        showerColor = cycleColorList[count];
+        count++;
     }
 }
