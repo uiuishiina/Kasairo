@@ -1,16 +1,19 @@
 using UnityEngine;
-
+using Assets.Scripts.Game.Player;
 public class Player : MonoBehaviour
 {
+    PlayerInputController InputController;
+
+    Umbrella Umbrella;
+
+    OwnedClothing OwnedClothing;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
-    }
+        InputController = GetComponent<PlayerInputController>();
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Umbrella = GetComponent<Umbrella>();
+
+        OwnedClothing = GetComponent<OwnedClothing>();
     }
 }

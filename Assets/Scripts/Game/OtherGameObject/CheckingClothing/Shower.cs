@@ -11,7 +11,12 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
     {
         [SerializeField] float DebuffTime = 0;//playerの移動速度が下がる時間
 
+        public float Debuff => DebuffTime;
+
         ShowerStatus ShowerStatus;
+
+        public PrimaryColorState CurrentColor => ShowerStatus.CurrentColor;
+
         ParticleSystem _particleSystem;
 
         void Start()
@@ -24,48 +29,6 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
             Material material = renderer.material;
             material.color = StaticColorManager.Instance_.ColorSettings[(ColorState)ShowerStatus.CurrentColor];
         }
-
-        void OnTriggerEnter(Collider other)
-        {
-            if(other.gameObject.TryGetComponent<Umbrella>(out var umbrella))
-            {
-                if(umbrella.IsUmbrella)
-                {
-                    Debug.Log("傘開いてる");
-                }
-                else
-                {
-                    Debug.Log("傘閉じてる");
-                }
-            }
-            if (other.gameObject.TryGetComponent<PlayerMoveInput>(out var player))
-            {
-                player.EnterWaterDebuff();
-                Debug.Log("速度低下");
-            }
-            if (other.gameObject.TryGetComponent<OwnedClothing>(out var Cloth))
-            {
-                //服を持っていなかったらここで処理が終わる
-                if (!Check(Cloth))
-                {
-                    Debug.Log("服Model 未所持");
-                    return;
-                }
-
-                Debug.Log("服Model 所持済み");
-                if (ShowerStatus.CurrentColor == PrimaryColorState.None)
-                {
-                    Cloth.ClearShower();
-                    Debug.Log("Clear Shower");
-                }
-                else
-                {
-                    Cloth.ShowerEnter(ShowerStatus.CurrentColor);
-                    Debug.Log("Paint Shower");
-                }
-            }
-        }
-
         void OnTriggerStay(Collider other)
         {
             if (DebuffTime >= 5)

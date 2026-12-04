@@ -35,9 +35,6 @@ namespace Assets.Scripts.Game.Player
         /// </summary>
         public Vector2 GetInputVer => InputVer;
 
-        [SerializeField]
-        bool IsUmbrella;
-
         /// <summary>
         /// Playerの判定する範囲
         /// </summary>
@@ -54,6 +51,8 @@ namespace Assets.Scripts.Game.Player
 
         //-----Component取得-----
         PlayerAttackInput AttackInput;
+
+        PlayerMoveInput MoveInput;
 
         private void Start()
         {
@@ -74,6 +73,8 @@ namespace Assets.Scripts.Game.Player
 
             // AttackInputのコンストラクタ
             AttackInput = new PlayerAttackInput(Body, PlayerRange, Cloth);
+
+            MoveInput = GetComponent<PlayerMoveInput>();
 
             //InputSystemのAttackのキーを押している間の処理にAttackInput.Attack関数を登録する
             AttackAction.performed += OnCallAttack;

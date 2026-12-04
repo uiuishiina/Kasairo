@@ -1,6 +1,5 @@
 using Assets.Scripts.Game.Player;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Umbrella : MonoBehaviour
 {
@@ -16,5 +15,6 @@ public class Umbrella : MonoBehaviour
     void OnUmbrella()
     {
         IsUmbrella = !IsUmbrella;
+        Debug.Log(IsUmbrella);
     }
 }
