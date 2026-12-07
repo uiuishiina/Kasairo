@@ -8,11 +8,11 @@ namespace Assets.Scripts.Game.GameUI.Timer
     /// </summary>
     public class TimerManager
     {
-        private float Timer;
+        private float Timer = 60;
         
         public event Action<float> TimerChangeEvent;
         /// <summary>
-        /// タイマーの設定
+        /// タイマーの初期化
         /// </summary>
         /// <param name="timer">制限時間</param>
         public void Initialization(float timer)
@@ -20,7 +20,7 @@ namespace Assets.Scripts.Game.GameUI.Timer
             Timer = timer;
         }
         /// <summary>
-        /// タイマーの更新処理
+        /// タイマーの更新処理(GameManagerのFixedUpdateで呼びだす)
         /// </summary>
         public void UpdateTimer()
         {
