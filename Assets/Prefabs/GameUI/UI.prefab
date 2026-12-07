@@ -877,9 +877,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.GameSystem.OrderManager
   SetColor: 010000000200000004000000
   SetClothing: 01000000020000000300000004000000
-  Hat: {fileID: 21300000, guid: 3806f757ac4f31f45b95e2e46af7f81c, type: 3}
+  Hat: {fileID: 0}
   Shirt: {fileID: 21300000, guid: 4b60fb2c925aa644cbb5591d4375991a, type: 3}
-  Pants: {fileID: 21300000, guid: dc37589a332065945a36d8ea7e6beef0, type: 3}
+  Pants: {fileID: 0}
   Shoes: {fileID: 21300000, guid: 7e3883405866bf049b7d614e5d3f0ba5, type: 3}
   Red: {fileID: 2100000, guid: 37c8ebeadf273e2459e29ab806cfccb2, type: 2}
   Blue: {fileID: 2100000, guid: ecaf882e9ce5d23419b93ecd4d3aae7b, type: 2}
@@ -1064,7 +1064,7 @@ GameObject:
   - component: {fileID: 7017200580963352652}
   - component: {fileID: 2854391750305036665}
   m_Layer: 5
-  m_Name: Image (4)
+  m_Name: OrderImageBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

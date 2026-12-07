@@ -16,8 +16,6 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
         {
             if (!Check(ownedClothing)) return;//player‚ªˆß—Ş‚ğ‚Á‚Ä‚¢‚È‚©‚Á‚½‚ç‚±‚±‚ÅI‚í‚è
 
-            Debug.Log("”[•i‚µ‚Ü‚µ‚½");
-
             OrderManager.Instance.Submission(ownedClothing.OwnedClothes);
 
             ownedClothing.RemoveClothing();
