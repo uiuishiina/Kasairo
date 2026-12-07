@@ -60,8 +60,6 @@ public class Clothes
         paintedColor = ColorMixer.MixedColor(paintedColor, color);
 
         EquippedUIManager.Instance.RightEquipped.ChangeClothes(this);
-
-        Debug.Log(paintedColor);
     }
 
     public void ClearColor()

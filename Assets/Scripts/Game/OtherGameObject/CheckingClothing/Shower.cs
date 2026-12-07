@@ -30,27 +30,22 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
             if (other.gameObject.TryGetComponent<PlayerMoveInput>(out var player))
             {
                 player.EnterWaterDebuff();
-                Debug.Log("速度低下");
             }
             if (other.gameObject.TryGetComponent<OwnedClothing>(out var Cloth))
             {
                 //服を持っていなかったらここで処理が終わる
                 if (!Check(Cloth))
                 {
-                    Debug.Log("服Model 未所持");
                     return;
                 }
 
-                Debug.Log("服Model 所持済み");
                 if (ShowerColor.CurrentColor == PrimaryColorState.None)
                 {
                     Cloth.ClearShower();
-                    Debug.Log("Clear Shower");
                 }
                 else
                 {
                     Cloth.ShowerEnter(ShowerColor.CurrentColor);
-                    Debug.Log("Paint Shower");
                 }
             }
         }

@@ -42,7 +42,6 @@ public class OwnedClothing : MonoBehaviour
         if (HasOwnedClothes) return false;
 
         ownedClothes = newClothes;
-        Debug.Log($"新規取得 : 取得した種類{ownedClothes._clothes.CurrentClothingType}");
 
         //  マテリアル上書き
         _clothesRenderer.material = ownedClothes.Marerial;

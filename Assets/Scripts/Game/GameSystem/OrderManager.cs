@@ -60,17 +60,6 @@ namespace Assets.Scripts.Game.GameSystem
         /// <summary>
         /// アルファ用ーーーーーーーーーーーーーーーー↑
         /// </summary>
-        
-        [SerializeField] Sprite Hat;
-        [SerializeField] Sprite Shirt;
-        [SerializeField] Sprite Pants;
-        [SerializeField] Sprite Shoes;
-
-        [SerializeField] Material Red;
-        [SerializeField] Material Blue;
-        [SerializeField] Material Yellow;
-
-
 
         /// <summary>
         /// 注文の追加
@@ -81,28 +70,7 @@ namespace Assets.Scripts.Game.GameSystem
 
             var newOrder = new Clothes(SetColor[RandomValue(SetColor.Count)], SetClothing[RandomValue(SetClothing.Count)]);
 
-            //GameUiManager.Instance_.OrderManager.AddOrder();
-
-            //////////////////////////////////////////////////  アルファ版専用
-            ///
-            Sprite s = newOrder.CurrentClothingType switch
-            {
-                ClothingType.Hoodie => Hat,
-                ClothingType.Shirt => Shirt,
-                ClothingType.Skirt => Pants,
-                ClothingType.Pants => Shoes,
-            };
-
-            Material m = newOrder.PaintedColor switch {
-                ColorState.Red => Red,
-                ColorState.Blue => Blue,
-                ColorState.Yellow => Yellow,
-            };
-
-            GameUiManager.Instance_.OrderManager.AddAlphaOrder(s, m);
-
-            //////////////////////////////////////////////////  アルファ版専用
-
+            GameUiManager.Instance_.OrderManager.AddOrder(newOrder);
 
             OrderList.Add(newOrder);
         }
