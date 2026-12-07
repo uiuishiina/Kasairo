@@ -46,7 +46,7 @@ Material:
     - _Metallic: 0
     - _NormalMapEnabled: 0
     - _Smoothness: 0.5
-    - _ToonSmoothness: 0.001
+    - _ToonSmoothness: 0.05
     - _ToonSpecularThreshold: 0.5
     - _ToonThreshold: 0.5
     - _ZWrite: 1
