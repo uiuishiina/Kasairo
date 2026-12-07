@@ -6,6 +6,8 @@ public class PlayerBody : MonoBehaviour
 {
     [SerializeField] float DebuffTime = 0;//player‚ÌˆÚ“®‘¬“x‚ª‰º‚ª‚éŽžŠÔ
 
+    [SerializeField] float ShowerLifeTime = 2;
+
     OwnedClothing OwnedClothing = null;
 
     Umbrella Umbrella = null;
@@ -42,6 +44,15 @@ public class PlayerBody : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!init||Umbrella.IsUmbrella) return;
+
+        ParticleSystem particle = other.gameObject.GetComponent<ParticleSystem>();
+
+        if(particle != null)
+        {
+            ParticleSystem.MainModule main = particle.main;
+
+            main.startLifetime = ShowerLifeTime;
+        }
 
         MoveInput.EnterWaterDebuff();
 

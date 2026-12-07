@@ -294,6 +294,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5254164161723301092, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
+      propertyPath: lengthInSec
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8979764522641794170, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
       propertyPath: m_Name
       value: Rain (1)
@@ -776,7 +780,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90108c89d5482a84b828a655ef7f193c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower
-  DebuffTime: 0
 --- !u!54 &979349477
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -891,6 +894,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5148cd5a8ddd27441a4db7e5aa8a8255, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMoveInput
+  PlayerRange: 5
   Body: {fileID: 895409871}
   Speed: 500
   RotaSpeed: 10
@@ -907,7 +911,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.Player.PlayerInputController
   PlayerRange: 5
-  Body: {fileID: 895409871}
 --- !u!54 &2101060924
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -972,6 +975,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac576776199a5084ca24fe8381aa477f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBody
+  DebuffTime: 0
+  ShowerLifeTime: 0.8
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
