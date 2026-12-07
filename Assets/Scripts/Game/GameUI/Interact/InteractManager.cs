@@ -8,64 +8,19 @@ using UnityEngine;
 public struct WorldToUIData
 {
     [Header("対象オブジェクト")] public Transform TargetObject;
-    [Header("対象RectTransform")] public RectTransform TargetRectTransform;
+    [Header("対象UI")] public RectTransform TargetRectTransform;
     [Header("オフセット")] public float OffSet;
 }
 
 namespace Assets.Scripts.Game.GameUI.Interact
 {
     /// <summary>
-    /// インタラクトパーツ
+    /// インタラクト実行クラス
     /// </summary>
-    public class Interact : MonoBehaviour
+    public class InteractManager : MonoBehaviour
     {
-        [SerializeField] Transform Player;
-
-        [SerializeField] float Distance;//オブジェクト同士の距離
-
-        [SerializeField] GameObject TouchText;
-
-        private void Start()
-        {
-            TouchText.SetActive(false);
-        }
-
-        private void Update()
-        {
-            IsTouch();
-        }
-
-        /// <summary>
-        /// 仕掛けに触れるかどうか
-        /// </summary>
-        public bool IsTouch()
-        {
-            float distance = Vector3.Distance(Player.transform.position, TargetList[0].TargetObject.transform.position);
-
-            if (distance < Distance)
-            {
-                UpdateUIPosition();
-                TouchText.SetActive(true);
-                Debug.Log("触れます");
-            }
-            else
-            {
-                TouchText.SetActive(false);
-            }
-            return true;
-        }
-
-
-        /// <summary>
-        /// 机に置かれている服の種類
-        /// </summary>
-        public void DeskClothes()
-        {
-
-        }
-
         [SerializeField, Header("メインカメラ")] private Camera MainCamera;
-        [SerializeField, Header("Canvas")] private Canvas TargetCanvas;
+        [SerializeField, Header("全体Canvas")] private Canvas TargetCanvas;
         [SerializeField] private List<WorldToUIData> TargetList = new();
 
         RectTransform CanvasRectTransform;

@@ -6,7 +6,7 @@ namespace Assets.Scripts.Game.GameUI.Interact
     /// <summary>
     /// 待機割合の表示
     /// </summary>
-    public class WaitUI : MonoBehaviour
+    public class WaitInteract : MonoBehaviour
     {
         Image WaitImage;
 
