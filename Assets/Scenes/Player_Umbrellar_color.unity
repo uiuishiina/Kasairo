@@ -722,6 +722,7 @@ GameObject:
   - component: {fileID: 979349477}
   - component: {fileID: 979349476}
   - component: {fileID: 979349478}
+  - component: {fileID: 979349479}
   m_Layer: 0
   m_Name: Shower
   m_TagString: Untagged
@@ -822,6 +823,18 @@ MonoBehaviour:
   showerColor: 0
   isShower: 0
   cycleColorList: 010000000200000004000000
+--- !u!114 &979349479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979349473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5313dd6fed23a9479e405b790b8c8eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowerParticle
 --- !u!1 &2101060919
 GameObject:
   m_ObjectHideFlags: 0
@@ -976,7 +989,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBody
   DebuffTime: 0
-  ShowerLifeTime: 0.8
+  ShowerLifeTime: 0.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

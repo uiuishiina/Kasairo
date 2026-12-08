@@ -45,20 +45,10 @@ public class PlayerBody : MonoBehaviour
     {
         if (!init||Umbrella.IsUmbrella) return;
 
-        ParticleSystem particle = other.gameObject.GetComponent<ParticleSystem>();
-
-        if(particle != null)
-        {
-            ParticleSystem.MainModule main = particle.main;
-
-            main.startLifetime = ShowerLifeTime;
-        }
-
         MoveInput.EnterWaterDebuff();
 
         if(OwnedClothing.Model != null)
         {
-
             if (other.gameObject.TryGetComponent(out ShowerStatus shower))
             {
                 PrimaryColorState color = shower.CurrentColor;
@@ -77,6 +67,14 @@ public class PlayerBody : MonoBehaviour
 
     void OnTriggerStay(Collider other)
     {
+        ShowerParticle particle = other.GetComponent<ShowerParticle>();
+
+        particle.ChangeParticleStartLifeTime(ShowerLifeTime);
+
+        if (!init || Umbrella.IsUmbrella) return;
+
+        particle.ResetParticleStartLifeTime();
+
         if (DebuffTime >= 5)
         {
             DebuffTime = 5;
@@ -89,6 +87,10 @@ public class PlayerBody : MonoBehaviour
 
     void OnTriggerExit(Collider other)
     {
+        ShowerParticle particle = other.GetComponent<ShowerParticle>();
+
+        particle.ResetParticleStartLifeTime();
+
         int time = Mathf.RoundToInt(DebuffTime) * 2;
 
         MoveInput.ExitWaterDebuff(time);
