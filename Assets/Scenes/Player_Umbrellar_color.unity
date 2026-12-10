@@ -294,6 +294,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5254164161723301092, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
+      propertyPath: lengthInSec
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254164161723301092, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
+      propertyPath: CollisionModule.type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254164161723301092, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
+      propertyPath: CollisionModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254164161723301092, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
+      propertyPath: CollisionModule.collidesWith.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254164161723301092, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
+      propertyPath: CollisionModule.m_Planes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5254164161723301092, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
+      propertyPath: 'CollisionModule.m_Planes.Array.data[0]'
+      value: 
+      objectReference: {fileID: 756183622}
     - target: {fileID: 8979764522641794170, guid: c80a2cfeb700ed046863275f3a94c139, type: 3}
       propertyPath: m_Name
       value: Rain (1)
@@ -377,7 +401,7 @@ GameObject:
   - component: {fileID: 756183621}
   - component: {fileID: 756183620}
   - component: {fileID: 756183619}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -718,6 +742,7 @@ GameObject:
   - component: {fileID: 979349477}
   - component: {fileID: 979349476}
   - component: {fileID: 979349478}
+  - component: {fileID: 979349479}
   m_Layer: 0
   m_Name: Shower
   m_TagString: Untagged
@@ -776,7 +801,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90108c89d5482a84b828a655ef7f193c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower
-  DebuffTime: 0
 --- !u!54 &979349477
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -819,6 +843,18 @@ MonoBehaviour:
   showerColor: 0
   isShower: 0
   cycleColorList: 010000000200000004000000
+--- !u!114 &979349479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979349473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5313dd6fed23a9479e405b790b8c8eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowerParticle
 --- !u!1 &2101060919
 GameObject:
   m_ObjectHideFlags: 0
@@ -835,7 +871,7 @@ GameObject:
   - component: {fileID: 2101060925}
   - component: {fileID: 2101060927}
   - component: {fileID: 2101060926}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -891,6 +927,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5148cd5a8ddd27441a4db7e5aa8a8255, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMoveInput
+  PlayerRange: 5
   Body: {fileID: 895409871}
   Speed: 500
   RotaSpeed: 10
@@ -907,7 +944,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.Player.PlayerInputController
   PlayerRange: 5
-  Body: {fileID: 895409871}
 --- !u!54 &2101060924
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -972,6 +1008,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac576776199a5084ca24fe8381aa477f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBody
+  DebuffTime: 0
+  ShowerLifeTime: 0.5
+  LayerMaskNum: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

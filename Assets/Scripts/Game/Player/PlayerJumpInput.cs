@@ -47,7 +47,7 @@ public class PlayerJumpInput
     /// </summary>
     public void Jump()
     {
-        var obj = DotJudge.Dot(PlayerBody,PlayerRange);
+        var obj = DotJudge.GetObj(PlayerBody,PlayerRange);
 
         if (obj == null) return;
 

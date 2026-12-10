@@ -15,35 +15,55 @@ namespace Assets.Scripts.Game.OtherGameObject
         /// <param name="targetpos">対象物の座標</param>
         /// <param name="fromtransform">基準とする物の座標</param>
         /// <returns>どの方向にいるか</returns>
-        public static GameObject Dot(Transform fromtransform, float judgerange)
+        public static GameObject GetObj(Transform fromtransform, float judgerange)
         {
-            //光線が出る場所と方向を決める
-            Ray ray = new Ray(fromtransform.position, fromtransform.forward);
+            //持ってきた情報をobjに入れる
+            GameObject obj = Get(fromtransform, judgerange);
 
-            //光線が当たった結果を保持するための変数
-            RaycastHit hit;
+            if (obj == null) return null;
 
-            //Physics.Raycast()自体はbool型の関数で、光線を放って結果が返ってきて、hitに保持されればtrueが返ってくる
-            if (Physics.Raycast(ray, out hit, judgerange))
+            var OtherObj = obj.GetComponent<OtherObject>();
+
+            if (OtherObj == null) return null;
+
+            bool isMust = OtherObj.IsMustFront;
+
+            if (!isMust) return obj;
+
+            bool dot = DotFront(fromtransform, obj.transform.position);
+
+            if (obj.TryGetComponent<OtherObject>(out var Other) && dot)
             {
-                //obj内にhitに入っているgameObjectを代入する
-                GameObject obj = hit.collider.gameObject;
-
-                //この時点でobjに何も入っていなければ処理はここで終わる
-                if (obj == null) return null;
-
-                Vector3 pos = (fromtransform.position - obj.transform.position).normalized;
-
-                //内積を調べるためにDot関数にobjのtransformとP_Bodyを入れる
-                float dot = Vector3.Dot(obj.transform.forward, pos);
-
-                //obj内に入っているgameobjctのscriptがOtherObjectを継承していて、尚且つ内積がFrontに入っている値以上であれば結果としてOtherが返ってきて、Other内のObjectActionが処理される
-                if (obj.TryGetComponent<OtherObject>(out var Other) && dot > Front)
-                {
-                    return Other.gameObject;
-                }
+                return Other.gameObject;
             }
             return null;
+        }
+
+        static bool DotFront(Transform from,Vector3 to)
+        {
+            Vector3 pos = (from.position - to).normalized;
+
+            
+            float dot = Vector3.Dot(from.transform.forward, pos);
+
+            bool front = dot > Front;
+
+            return front;
+        }
+
+        static GameObject Get(Transform from,float judgerange)
+        {
+            //光線を出す座標と方向を決める
+            Ray ray = new Ray(from.position, from.forward);
+
+            //当たった情報を持ってくる
+            RaycastHit hit;
+
+            if (!Physics.Raycast(ray, out hit, judgerange)) return null;
+
+            GameObject obj = hit.collider.gameObject;
+
+            return obj;
         }
     }
 }

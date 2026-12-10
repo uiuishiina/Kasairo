@@ -12,7 +12,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         [SerializeField]
         protected float CoolTime = 10.0f;
         [SerializeField]
-        protected float time = 0;
+        protected float Time = 0;
 
         /// <summary>
         /// 機械のオブジェクトがクールタイム中かを判定する関数
@@ -20,12 +20,12 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         /// <returns>使えるかどうか(まだ使えないならtrue、もう使えるならfalse)</returns>
         protected bool iscool()
         {
-            if (time > 0)
+            if (Time > 0)
             {
                 return true;
             }
 
-            time = CoolTime;
+            Time = CoolTime;
 
             return false;
         }
@@ -56,13 +56,13 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
 
         private void Update()
         {
-            if (time <= 0)
+            if (Time <= 0)
             {
-                time = 0;
+                Time = 0;
             }
             else
             {
-                time -= GameTime.DeltaTime;
+                Time -= GameTime.DeltaTime;
             }
         }
     }
