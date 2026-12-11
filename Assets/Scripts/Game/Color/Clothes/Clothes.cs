@@ -1,5 +1,3 @@
-using Assets.Scripts.Game.GameUI.Equipped;
-using System.Drawing;
 using UnityEngine;
 
 /// <summary>

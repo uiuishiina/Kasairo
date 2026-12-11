@@ -24,13 +24,13 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
 
             }
 
-            if (model == null)
+            if (Model == null)
             {
                 Debug.Log("服がない");
                 return;
             }
 
-            model._clothes.PaintColorClothes(PrimaryColorState.None);
+            Model._clothes.PaintColorClothes(PrimaryColorState.None);
         }
     }
 }

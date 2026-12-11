@@ -30,7 +30,7 @@ public class PlayerAttackInput
     /// <param name="cont">“o˜^‚µ‚½ƒL[‚Ì“ü—Í’l</param>
     public void Attack(InputAction.CallbackContext cont)
     {
-        var obj = DotJudge.Dot(P_Body,P_Range);
+        var obj = DotJudge.GetObj(P_Body,P_Range);
 
         if (obj==null) return;
 
