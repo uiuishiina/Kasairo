@@ -8,16 +8,17 @@ namespace Assets.Scripts.Game.GameUI.Timer
     /// </summary>
     public class TimerManager
     {
-        private float Timer = 60;
+        private int Timer = 60;
         
-        public event Action<float> TimerChangeEvent;
+        public event Action<int> TimerChangeEvent;
         /// <summary>
         /// タイマーの初期化
         /// </summary>
         /// <param name="timer">制限時間</param>
-        public void Initialization(float timer)
+        public void Initialization(int timer)
         {
             Timer = timer;
+            TimerChangeEvent?.Invoke(Timer);
         }
         /// <summary>
         /// タイマーの更新処理(GameManagerのFixedUpdateで呼びだす)
@@ -26,7 +27,7 @@ namespace Assets.Scripts.Game.GameUI.Timer
         {
             if (Timer > 0)
             {
-                Timer -= GameTime.FixedDeltaTime;
+                Timer--;
             }
             TimerChangeEvent?.Invoke(Timer);
         }

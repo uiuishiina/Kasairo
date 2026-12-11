@@ -1,4 +1,4 @@
-using UnityEngine;
+using Assets.Scripts.Game.GameUI;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 {
@@ -14,6 +14,8 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
         public override void ObjectAction(OwnedClothing myclothe)
         {
             if (!Check(myclothe)) return;//player‚ªˆß—Ş‚ğ‚Á‚Ä‚¢‚È‚©‚Á‚½‚ç‚±‚±‚ÅI‚í‚è
+
+            GameUiManager.Instance_.ScoreManager.AddScorePoint(-100);
 
             myclothe.RemoveClothing();
         }

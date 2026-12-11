@@ -1,4 +1,8 @@
+using Assets.Scripts.Game.GameSystem;
+using DG.Tweening.Core.Easing;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -18,6 +22,8 @@ namespace Assets.Scripts.Utility
         /// 読み込みたいシーンの名前
         /// </summary>
         string SceneName;
+
+        bool load = false;
 
         void Start()
         {
@@ -61,7 +67,13 @@ namespace Assets.Scripts.Utility
         /// <summary>
         /// アニメーションで呼ばれるシーンロード関数
         /// </summary>
-        public void LoadScene() => SceneManager.LoadScene(SceneName);
+        public void LoadScene()
+        {
+            if (load) 
+            {
+                SceneManager.LoadScene(SceneName); 
+            }
+        }
 
         /// <summary>
         /// シーンが切り替わった
@@ -70,8 +82,32 @@ namespace Assets.Scripts.Utility
         /// <param name="mode"></param>
         protected override void OnLoadedScene(Scene scene, LoadSceneMode mode)
         {
+            load = true;
             base.OnLoadedScene(scene, mode);
             FadeIn();
+        }
+
+        /// <summary>
+        /// フェードだけさせる
+        /// </summary>
+        public void SimpleFade()
+        {
+            load = false;
+            FadeIn();
+        }
+
+        /// <summary>
+        /// ゲームの開始　フェードインが終わったら呼ばれる
+        /// </summary>
+        public void StartEvent()
+        {
+            //ゲームのシーンでのみ有効
+            if(GameManager.Instance == null)
+            {
+                return;
+            }
+
+            _ = GameManager.Instance.PreparationbeginsAsync();
         }
     }
 }
