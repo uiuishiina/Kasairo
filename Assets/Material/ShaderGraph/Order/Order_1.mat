@@ -12,8 +12,8 @@ Material:
   m_Parent: {fileID: -876546973899608171, guid: ca316420cd69de443be9a4b18b92b20f, type: 3}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _COLOR_RED
-  - _TYPE_SHIRT
+  - _COLOR_BLACK
+  - _TYPE_HOODIE
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0

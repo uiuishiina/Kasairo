@@ -155,7 +155,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 9999
+  m_Text: timer
 --- !u!114 &1724918800384827859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,6 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd06fad11deb8cd4faccd1c6ca7c97a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.GameUI.Timer.TimerUi
+  TimeText: {fileID: 5491044616417845241}
 --- !u!1 &2969187668534327747
 GameObject:
   m_ObjectHideFlags: 0
@@ -212,7 +213,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2969187668534327747}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!114 &7244112032579525550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,11 +226,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: e2083dbe78061d84997707411c877cd7, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
+  m_Maskable: 0
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -402,11 +403,11 @@ MonoBehaviour:
   m_Content: {fileID: 5815821332779351642}
   m_Horizontal: 1
   m_Vertical: 0
-  m_MovementType: 1
+  m_MovementType: 2
   m_Elasticity: 0.1
   m_Inertia: 1
   m_DecelerationRate: 0.135
-  m_ScrollSensitivity: 1
+  m_ScrollSensitivity: 0
   m_Viewport: {fileID: 3824124007080172295}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 0}
@@ -473,7 +474,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5045284179908160983}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!114 &9070330260976891177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -486,11 +487,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: cb12c782669905441811c4b31e54ebd9, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
+  m_Maskable: 0
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -548,7 +549,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5100306989934922334}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!114 &2932505160409624729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -561,11 +562,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: 05dc000ad5dcd90428bd812f2303a299, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
+  m_Maskable: 0
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -875,15 +876,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 661a342903fd94e4cb188712db44b964, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.GameSystem.OrderManager
-  SetColor: 010000000200000004000000
-  SetClothing: 01000000020000000300000004000000
-  Hat: {fileID: 0}
-  Shirt: {fileID: 21300000, guid: 4b60fb2c925aa644cbb5591d4375991a, type: 3}
-  Pants: {fileID: 0}
-  Shoes: {fileID: 21300000, guid: 7e3883405866bf049b7d614e5d3f0ba5, type: 3}
-  Red: {fileID: 2100000, guid: 37c8ebeadf273e2459e29ab806cfccb2, type: 2}
-  Blue: {fileID: 2100000, guid: ecaf882e9ce5d23419b93ecd4d3aae7b, type: 2}
-  Yellow: {fileID: 2100000, guid: 42cc54dc16e6089498c154172e1dd415, type: 2}
+  WaitTime: {x: 5, y: 10}
+  SetColor: 010000000200000003000000
+  SetClothing: 02000000
 --- !u!1 &6406744789352950914
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,7 +1034,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 99999999
+  m_Text: Score
 --- !u!114 &2682605807417831816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1096,7 +1091,7 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7893508153714849951}
-  m_CullTransparentMesh: 1
+  m_CullTransparentMesh: 0
 --- !u!114 &2854391750305036665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1109,11 +1104,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: ed60cc868ec081b4c89c8742a214b5b7, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
+  m_Maskable: 0
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
