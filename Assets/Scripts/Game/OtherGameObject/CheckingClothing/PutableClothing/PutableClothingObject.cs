@@ -7,15 +7,19 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
     /// </summary>
     public class PutableClothingObject : CheckClothingObject
     {
-        protected ClothesModel model;
+        protected ClothesModel Model;
 
+        void Awake()
+        {
+            IsMustFront = false;
+        }
         /// <summary>
         /// •ŠŠm”FŠÖ”
         /// </summary>
         /// <returns></returns>
         protected bool HasClothes()
         {
-            return model != null;
+            return Model != null;
         }
 
         /// <summary>
@@ -25,7 +29,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         /// <returns></returns>
         protected bool PutCloth(OwnedClothing ownedClothing)
         {
-            model = ownedClothing.Model;//player‚ªˆß—Ş‚ğ“n‚·
+            Model = ownedClothing.Model;//player‚ªˆß—Ş‚ğ“n‚·
 
             Debug.Log("ˆß—Ş‚ğ’u‚¢‚½");
 
@@ -45,9 +49,9 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
 
             Debug.Log("ˆß—Ş‚ğæ‚Á‚½");
 
-            ownedClothing.AddClothing(model);//player‚Éˆß—Ş‚ğ“n‚·
+            ownedClothing.AddClothing(Model);//player‚Éˆß—Ş‚ğ“n‚·
 
-            model = null;
+            Model = null;
 
             return true;
         }

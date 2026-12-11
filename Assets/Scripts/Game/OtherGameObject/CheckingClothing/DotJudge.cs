@@ -15,35 +15,67 @@ namespace Assets.Scripts.Game.OtherGameObject
         /// <param name="targetpos">対象物の座標</param>
         /// <param name="fromtransform">基準とする物の座標</param>
         /// <returns>どの方向にいるか</returns>
-        public static GameObject Dot(Transform fromtransform, float judgerange)
+        public static GameObject GetObj(Transform fromtransform, float judgerange)
         {
-            //光線が出る場所と方向を決める
-            Ray ray = new Ray(fromtransform.position, fromtransform.forward);
+            //持ってきた情報をobjに入れる
+            GameObject obj = Get(fromtransform, judgerange);
 
-            //光線が当たった結果を保持するための変数
+            //objがnullならここで終わり
+            if (obj == null) return null;
+
+            //objのクラスを取得する
+            var OtherObj = obj.GetComponent<OtherObject>();
+
+            //OtherObjがnullならここで終わり
+            if (OtherObj == null) return null;
+
+            //前方を取る必要があるかどうか
+            bool isMust = OtherObj.IsMustFront;
+
+            //なければそのまま取得したobjectを返す
+            if (!isMust) return obj;
+
+            //向き合っているかを判定する
+            bool dot = DotFront(fromtransform, obj.transform.position);
+            //
+            if (!dot) return null;
+
+            return obj;
+        }
+        /// <summary>
+        /// 機械オブジェクトとプレイヤーが向き合っているかを返す関数
+        /// </summary>
+        /// <param name="from">オブジェクトの向き</param>
+        /// <param name="to">対象のオブジェクトの座標</param>
+        /// <returns>向き合っているかどうか(向き合っているならtrue)</returns>
+        static bool DotFront(Transform from,Vector3 to)
+        {
+            Vector3 pos = -(from.position - to).normalized;
+            
+            float dot = Vector3.Dot(from.transform.forward, pos);
+
+            bool front = dot > Front;
+
+            return front;
+        }
+        /// <summary>
+        /// プレイヤーの前方にあるゲームオブジェクトを取得する
+        /// </summary>
+        /// <param name="from">光線の開始地点</param>
+        /// <param name="judgerange">光線を出す長さ</param>
+        /// <returns>光線が当たったオブジェクト</returns>
+        static GameObject Get(Transform from,float judgerange)
+        {
+            //光線を出す座標と方向を決める
+            Ray ray = new Ray(from.position, from.forward);
+
+            //当たった情報を持ってくる
             RaycastHit hit;
 
-            //Physics.Raycast()自体はbool型の関数で、光線を放って結果が返ってきて、hitに保持されればtrueが返ってくる
-            if (Physics.Raycast(ray, out hit, judgerange))
-            {
-                //obj内にhitに入っているgameObjectを代入する
-                GameObject obj = hit.collider.gameObject;
+            //当たらなければnullを返す
+            if (!Physics.Raycast(ray, out hit, judgerange)) return null;
 
-                //この時点でobjに何も入っていなければ処理はここで終わる
-                if (obj == null) return null;
-
-                Vector3 pos = (fromtransform.position - obj.transform.position).normalized;
-
-                //内積を調べるためにDot関数にobjのtransformとP_Bodyを入れる
-                float dot = Vector3.Dot(obj.transform.forward, pos);
-
-                //obj内に入っているgameobjctのscriptがOtherObjectを継承していて、尚且つ内積がFrontに入っている値以上であれば結果としてOtherが返ってきて、Other内のObjectActionが処理される
-                if (obj.TryGetComponent<OtherObject>(out var Other) && dot > Front)
-                {
-                    return Other.gameObject;
-                }
-            }
-            return null;
+            return hit.collider.gameObject;
         }
     }
 }

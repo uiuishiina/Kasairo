@@ -1,6 +1,4 @@
 using Assets.Scripts.Game.GameUI.Equipped;
-using System.Drawing;
-using UnityEngine;
 
 /// <summary>
 /// ���ɂ���F�Ǝ�ނ����N���X
