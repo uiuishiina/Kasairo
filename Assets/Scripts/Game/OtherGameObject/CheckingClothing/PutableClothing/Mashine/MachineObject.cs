@@ -14,6 +14,10 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         [SerializeField]
         protected float Time = 0;
 
+        void Awake()
+        {
+            IsMustFront = true;
+        }
         /// <summary>
         /// 機械のオブジェクトがクールタイム中かを判定する関数
         /// </summary>

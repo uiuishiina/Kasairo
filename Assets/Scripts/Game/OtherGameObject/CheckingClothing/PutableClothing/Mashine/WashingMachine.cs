@@ -7,10 +7,6 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
     /// </summary>
     public class WashingMachine : MachineObject
     {
-        void Awake()
-        {
-            IsMustFront = true;
-        }
         /// <summary>
         /// playerが洗濯機に触れた瞬間に発動する、洗濯機側の仮想関数
         /// </summary>
@@ -28,13 +24,13 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
 
             }
 
-            if (model == null)
+            if (Model == null)
             {
                 Debug.Log("服がない");
                 return;
             }
 
-            model._clothes.PaintColorClothes(PrimaryColorState.None);
+            Model._clothes.PaintColorClothes(PrimaryColorState.None);
         }
     }
 }
