@@ -1,4 +1,4 @@
-using UnityEngine;
+using Assets.Scripts.Game.GameUI.Equipped;
 
 /// <summary>
 /// ���ɂ���F�Ǝ�ނ����N���X

@@ -40,6 +40,8 @@ namespace Assets.Scripts.Game.GameUI.Result
         [SerializeField, Tooltip("星2の区分")] int TureRating;
         [SerializeField, Tooltip("星3の区分")] int HappyRating;
 
+
+
         private void OnEnable()
         {
             TitleButton.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(TitleSceneName));
@@ -48,6 +50,15 @@ namespace Assets.Scripts.Game.GameUI.Result
             
             ShowResult();//リザルトの表示
 
+        }
+
+        private void Start()
+        {
+            for (int i = 0; i < RatingImage.Length; i++)
+            {
+                RatingImage[i].sprite = InActiveStar;
+                RatingImage[i].rectTransform.localScale = new Vector3(1f, 1f, 1f);
+            }
         }
 
         private void OnDisable()
@@ -112,14 +123,19 @@ namespace Assets.Scripts.Game.GameUI.Result
                     RatingCharactor.sprite = CharactorSprite[0];
                     break;
             }
-
-
             //評価の星の表示
             for (int i = 0; i < RatingImage.Length; i++)
             {
                 RatingImage[i].sprite =
                     i < starCount ? ActiveStar : InActiveStar;
-
+                if(RatingImage[i].sprite == ActiveStar)
+                {
+                    RatingImage[i].rectTransform.localScale = new Vector3(1.5f, 1.5f, 1.5f);
+                }
+                else
+                {
+                    RatingImage[i].rectTransform.localScale = new Vector3(1f, 1f, 1f);
+                }
             }
         }
     }
