@@ -3,10 +3,10 @@ using UnityEngine;
 public class ShowerStatus : MonoBehaviour
 { 
     //  シャワーの色
-    [SerializeField] private PrimaryColorState showerColor;
+    [SerializeField] private PrimaryColorState ShowerColor;
 
     //  シャワーのオン、オフ
-    [SerializeField] private bool isShower = false;
+    [SerializeField] private bool IsShower = false;
 
     //  循環するシャワーの色のリスト（順番を決める用）
     [SerializeField] private PrimaryColorState[] cycleColorList = {PrimaryColorState.Red, PrimaryColorState.Blue, PrimaryColorState.Yellow};
@@ -17,52 +17,20 @@ public class ShowerStatus : MonoBehaviour
     /// <summary>
     /// 読み取り専用のプロパティ
     /// </summary>
-    public PrimaryColorState CurrentColor => showerColor;
+    public PrimaryColorState GetShowerColor => ShowerColor;
 
     /// <summary>
     /// 読み取り専用のプロパティ
     /// </summary>
-    public bool IsShower => isShower;
+    public bool GetIsShower => IsShower;
 
-    /// <summary>
-    /// シャワーのオン、オフ切り替えの関数
-    /// </summary>
-    public void ToggleShower()
+    public void SetShowerColor(PrimaryColorState color)
     {
-        isShower = !isShower;
+        ShowerColor = color;
     }
 
-    /// <summary>
-    /// シャワーの色を赤に
-    /// </summary>
-    public void ChangeShowerColoRed()
+    public void SetIsShower(bool isShower)
     {
-        showerColor = PrimaryColorState.Red;
-    }
-
-    /// <summary>
-    /// シャワーの色を青に
-    /// </summary>
-    public void ChangeShowerColorBlue()
-    {
-        showerColor = PrimaryColorState.Blue;
-    }
-
-    /// <summary>
-    /// シャワーの色を黄に
-    /// </summary>
-    public void ChangeShowerColorYellow()
-    {
-        showerColor = PrimaryColorState.Yellow;
-    }
-
-    /// <summary>
-    /// シャワーの色を順番に変えていく関数
-    /// </summary>
-    public void CicleShowerColor()
-    {
-        count = count % cycleColorList.Length;
-        showerColor = cycleColorList[count];
-        count++;
+        IsShower = isShower;
     }
 }

@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class ShowerParticle : MonoBehaviour
 {
-    private Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower _shower;
-    private ParticleSystemRenderer _particleSystemRenderer;
-    private ParticleSystem.CollisionModule _collisionModule;
+    private Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower Shower;
+    private ParticleSystemRenderer ParticleSystemRenderer;
+    private ParticleSystem.CollisionModule CollisionModule;
 
     private const int LayerMaskCheck = 0;
     private void Awake()
@@ -15,15 +15,15 @@ public class ShowerParticle : MonoBehaviour
         {
             Debug.LogError("particlesystem is null!!");
         }
-        _collisionModule = particlesystem.collision;
-        _particleSystemRenderer = GetComponent<ParticleSystemRenderer>();
-        _shower = GetComponent<Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower>();
+        CollisionModule = particlesystem.collision;
+        ParticleSystemRenderer = GetComponent<ParticleSystemRenderer>();
+        Shower = GetComponent<Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower>();
     }
 
-    public void ChangeParticleColor()
+    public void ChangeParticleColor(PrimaryColorState color)
     {
-        Material material = _particleSystemRenderer.material;
-        material.color = StaticColorManager.Instance_.ColorSettings[(ColorState)_shower.ShowerStatus.CurrentColor];
+        Material material = ParticleSystemRenderer.material;
+        material.color = StaticColorManager.Instance_.ColorSettings[(ColorState) color];
     }
     /// <summary>
     /// パーティクルシステムのCollisionの欄のCollidesWithに特定のLayerMaskがなければ登録する
@@ -32,13 +32,13 @@ public class ShowerParticle : MonoBehaviour
     public void SubscriptionLayerMask(int layernum)
     {
         //ここでmaskにcollidesWithに登録している特定のLayerMaskの数値を&演算で入れる
-        int mask = _collisionModule.collidesWith.value & (1 << layernum);
+        int mask = CollisionModule.collidesWith.value & (1 << layernum);
 
         //すでに登録されていればmaskに特定のLayerMaskの数値が入るのでここで処理が終わる
         if (mask != LayerMaskCheck) return;
 
         //なければ特定のLayerMaskを_collisionModule.collidesWithに登録する
-        _collisionModule.collidesWith += 1 << layernum;
+        CollisionModule.collidesWith += 1 << layernum;
     }
     /// <summary>
     /// パーティクルシステムのCollisionの欄のCollidesWithに特定のLayerMaskがあれば解除する
@@ -47,12 +47,12 @@ public class ShowerParticle : MonoBehaviour
     public void RemoveLayerMask(int layernum)
     {
         //ここでmaskにcollidesWithに登録している特定のLayerMaskの数値を&演算で入れる
-        int mask = _collisionModule.collidesWith.value & (1 << layernum);
+        int mask = CollisionModule.collidesWith.value & (1 << layernum);
 
         //すでに解除されていればmaskに0が入るのでここで処理が終わる
         if (mask == LayerMaskCheck) return;
 
         //あれば_collisionModule.collidesWithから特定のLayerMaskを解除する
-        _collisionModule.collidesWith &= ~(1 << layernum);
+        CollisionModule.collidesWith &= ~(1 << layernum);
     }
 }
