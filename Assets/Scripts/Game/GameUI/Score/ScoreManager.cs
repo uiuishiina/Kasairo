@@ -13,6 +13,10 @@ namespace Assets.Scripts.Game.GameUI.Score
        　private int ScorePoint = 0;
 
         /// <summary>
+        /// 外部から合計スコアを取得する用
+        /// </summary>
+        public int GetScorePoint => ScorePoint;
+        /// <summary>
         /// 表示内容を変える事を伝えるイベント
         /// </summary>
         public event Action<int> ScoreChangeEvent;
@@ -34,8 +38,6 @@ namespace Assets.Scripts.Game.GameUI.Score
             if (ScorePoint < 0) ScorePoint = 0;
 
             ScoreChangeEvent?.Invoke(ScorePoint);
-
-            UnityEngine.Debug.Log($"Point = {point}");
         }
     }
 }

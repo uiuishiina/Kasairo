@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts.Game.GameUI.Equipped;
+using UnityEngine;
 
 /// <summary>
 /// 服の所持状況
@@ -41,10 +42,11 @@ public class OwnedClothing : MonoBehaviour
         if (HasOwnedClothes) return false;
 
         ownedClothes = newClothes;
-        Debug.Log($"新規取得 : 取得した種類{ownedClothes._clothes.CurrentClothingType}");
 
         //  マテリアル上書き
         _clothesRenderer.material = ownedClothes.Marerial;
+
+        EquippedUIManager.Instance.RightEquipped.ChangeClothes(OwnedClothes);
 
         return true;
     }
@@ -60,7 +62,8 @@ public class OwnedClothing : MonoBehaviour
 
         _clothesRenderer.material = NoneMaterial;
 
-        Debug.Log("削除");
+        EquippedUIManager.Instance.RightEquipped.ChangeClothes();
+
         return true;
     }
 

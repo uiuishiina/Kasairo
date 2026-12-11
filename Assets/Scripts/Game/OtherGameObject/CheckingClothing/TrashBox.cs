@@ -15,8 +15,6 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
         {
             if (!Check(myclothe)) return;//player‚ªˆß—Ş‚ğ‚Á‚Ä‚¢‚È‚©‚Á‚½‚ç‚±‚±‚ÅI‚í‚è
 
-            Debug.Log("ƒSƒ~” ‚ÉÌ‚Ä‚Ü‚µ‚½");
-
             myclothe.RemoveClothing();
         }
     }
