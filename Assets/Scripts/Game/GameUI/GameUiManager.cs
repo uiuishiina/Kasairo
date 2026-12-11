@@ -22,7 +22,7 @@ namespace Assets.Scripts.Game.GameUI
         /// GameUi全体の初期化
         /// </summary>
         /// <param name="timer">ゲームの制限時間</param>
-        public void Initialization(float timer)
+        public void Initialization(int timer)
         {
             ScoreManager.Initialization();
             OrderManager.Initialization();

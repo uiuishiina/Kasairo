@@ -1,7 +1,10 @@
 using Assets.Scripts.Game.GameUI;
+using Cysharp.Threading.Tasks;
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
-using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace Assets.Scripts.Game.GameSystem
 {
@@ -15,18 +18,36 @@ namespace Assets.Scripts.Game.GameSystem
         /// </summary>
         public static OrderManager Instance { get; private set; }
 
+        /// <summary>
+        /// オーダーの最大数
+        /// </summary>
         private const int MaxOrder = 4;
 
+        [SerializeField, Tooltip("オーダー追加までの時間 x_最小 y_最大")]
+        Vector2 WaitTime;
+
+        /// <summary>
+        /// オーダーに出す色の種類
+        /// </summary>
         [SerializeField] private List<ColorState> SetColor = new();
+        /// <summary>
+        /// オーダーに出す衣類の種類
+        /// </summary>
         [SerializeField] private List<ClothingType> SetClothing = new();
 
+        /// <summary>
+        /// 今のオーダー
+        /// </summary>
         private List<Clothes> OrderList = new(MaxOrder);
 
-        private void Awake()
+        //オーダーのキャンセルトークン
+        private CancellationTokenSource OrderToken = null;
+
+        public void Awake()
         {
-            if(Instance != null)
+            if (Instance != null && Instance != this)
             {
-                Destroy(Instance);
+                Destroy(gameObject);
                 return;
             }
 
@@ -35,75 +56,76 @@ namespace Assets.Scripts.Game.GameSystem
 
         private void OnDisable()
         {
-            Instance = null;
+            if (OrderToken != null)
+            {
+                OrderToken.Cancel();
+                OrderToken.Dispose();
+                OrderToken = null;
+            }
+            Instance = null; 
         }
 
         /// <summary>
-        /// アルファ用ーーーーーーーーーーーーーーーー↓
+        /// オーダーの全削除
         /// </summary>
-
-        bool a = false;
-        float timer = 0;
-        private void Update()
+        public void Initialized()
         {
-            if (a) return;
-
-            timer += Time.deltaTime;
-            if(timer >= 1)
+            OrderList.Clear();
+            if(OrderToken != null )
             {
-                timer = 0;
+                OrderToken.Cancel();
+                OrderToken.Dispose();
+                OrderToken = null;
+            }
+        }
+
+        /// <summary>
+        /// オーダーの追加開始
+        /// </summary>
+        public void GameTrigger()
+        {
+            OrderToken = new CancellationTokenSource();
+
+            AddOrderAsync().Forget();
+        }
+
+        private async UniTask AddOrderAsync()
+        {
+            while (true)
+            {
+                await UniTask.WaitWhile(() =>  OrderList.Count >= MaxOrder, cancellationToken: OrderToken.Token);
+
+                float time = Random.Range(WaitTime.x, WaitTime.y);
+
+                await UniTask.Delay(TimeSpan.FromSeconds(time), cancellationToken: OrderToken.Token);
+
                 AddOrder();
             }
-
-            if(OrderList.Count >= MaxOrder) a = true;
         }
 
         /// <summary>
-        /// アルファ用ーーーーーーーーーーーーーーーー↑
+        /// オーダーの停止
         /// </summary>
-        
-        [SerializeField] Sprite Hat;
-        [SerializeField] Sprite Shirt;
-        [SerializeField] Sprite Pants;
-        [SerializeField] Sprite Shoes;
-
-        [SerializeField] Material Red;
-        [SerializeField] Material Blue;
-        [SerializeField] Material Yellow;
-
-
+        public void StopOrder()
+        {
+            if (OrderToken != null)
+            {
+                OrderToken.Cancel();
+                OrderToken.Dispose();
+                OrderToken = null;
+            }
+        }
 
         /// <summary>
         /// 注文の追加
         /// </summary>
-        public void AddOrder()
+        private void AddOrder()
         {
             if (OrderList.Count >= MaxOrder) return;
 
             var newOrder = new Clothes(SetColor[RandomValue(SetColor.Count)], SetClothing[RandomValue(SetClothing.Count)]);
 
-            //GameUiManager.Instance_.OrderManager.AddOrder();
-
-            //////////////////////////////////////////////////  アルファ版専用
-            ///
-            Sprite s = newOrder.CurrentClothingType switch
-            {
-                ClothingType.Hat => Hat,
-                ClothingType.Shirt => Shirt,
-                ClothingType.Pants => Pants,
-                ClothingType.Shoes => Shoes,
-            };
-
-            Material m = newOrder.PaintedColor switch {
-                ColorState.Red => Red,
-                ColorState.Blue => Blue,
-                ColorState.Yellow => Yellow,
-            };
-
-            GameUiManager.Instance_.OrderManager.AddAlphaOrder(s, m);
-
-            //////////////////////////////////////////////////  アルファ版専用
-
+            GameUiManager.Instance_.OrderManager.AddOrder(newOrder);
 
             OrderList.Add(newOrder);
         }
@@ -157,7 +179,7 @@ namespace Assets.Scripts.Game.GameSystem
                 }
             }
 
-            GameUiManager.Instance_.ScoreManager.AddScorePoint(-100);
+            GameUiManager.Instance_.ScoreManager.AddScorePoint(-50);
         }
 
     }

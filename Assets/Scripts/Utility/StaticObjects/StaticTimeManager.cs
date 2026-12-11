@@ -48,7 +48,6 @@ namespace Assets.Scripts.StaticObject
         {
             GameTimeScale_ = scale;
             UnityEngine.Time.timeScale = scale;
-            Debug.Log($"Change Time Scale  = { GameTimeScale_ }");
         }
 
         /// <summary>

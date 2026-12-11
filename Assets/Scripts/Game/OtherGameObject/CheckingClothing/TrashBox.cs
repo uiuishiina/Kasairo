@@ -1,4 +1,4 @@
-using UnityEngine;
+using Assets.Scripts.Game.GameUI;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 {
@@ -15,7 +15,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
         {
             if (!Check(myclothe)) return;//player‚ªˆß—Ş‚ğ‚Á‚Ä‚¢‚È‚©‚Á‚½‚ç‚±‚±‚ÅI‚í‚è
 
-            Debug.Log("ƒSƒ~” ‚ÉÌ‚Ä‚Ü‚µ‚½");
+            GameUiManager.Instance_.ScoreManager.AddScorePoint(-100);
 
             myclothe.RemoveClothing();
         }

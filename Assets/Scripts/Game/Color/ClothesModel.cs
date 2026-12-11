@@ -39,14 +39,11 @@ public class ClothesModel
 
         colorManager = StaticColorManager.Instance_;
         _material.SetColor("_BaseColor", colorManager.ColorSettings[_clothes.PaintedColor]);
-
-        Debug.Log("服データ コンストラクタ");
     }
 
     ~ClothesModel()
     {
         _material = null;
-        Debug.Log("服データ デストラクタ");
     }
 
     /// <summary>
@@ -121,11 +118,9 @@ public class ClothesModel
             }
             catch
             {
-                Debug.Log("Chenge Cancel");
                 break;
             }
         }
         unityEvent?.Invoke(color);
-        Debug.Log("Chenge End");
     }
 }
