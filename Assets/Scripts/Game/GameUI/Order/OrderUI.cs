@@ -42,7 +42,6 @@ namespace Assets.Scripts.Game.GameUI.Order
                 var child = ViewBox.GetChild(i);
                 StandByImage.Enqueue(child.GetComponent<Image>());
                 child.gameObject.SetActive(false);
-                Debug.Log(StandByImage.Count);
             }
 
             GameUiManager.Instance_.OrderManager.AddOrderEvent += AddOrderImage;

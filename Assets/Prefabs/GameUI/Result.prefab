@@ -511,13 +511,12 @@ MonoBehaviour:
   - {fileID: 5044862462020110879}
   - {fileID: 4737461550335966287}
   - {fileID: 3774858371583123395}
-  ActiveStar: {fileID: 21300000, guid: 6c5b0c8e89a5d714fa66b8cd485be0c2, type: 3}
-  InActiveStar: {fileID: 21300000, guid: dc37589a332065945a36d8ea7e6beef0, type: 3}
+  ActiveStar: {fileID: 21300000, guid: 9c76a12b6e7a2e04199bfa1fbb0b34b8, type: 3}
+  InActiveStar: {fileID: 21300000, guid: 7d157b74da9f5884b8705f83fea6aab3, type: 3}
   CharactorSprite:
   - {fileID: 21300000, guid: 69b01b30c21847f4c86103ceee333ac9, type: 3}
   - {fileID: 21300000, guid: 9d7dc99b186ad9f4f9ffb6ab66b72b4b, type: 3}
   - {fileID: 21300000, guid: b392e369ae35ca540a763b8d249a66b0, type: 3}
-  CharactorImage: {fileID: 418244519429525321}
   RatingCharactor: {fileID: 418244519429525321}
   TitleButton: {fileID: 6699688532679688601}
   StageSelect: {fileID: 5329423145357434595}
@@ -526,7 +525,6 @@ MonoBehaviour:
   BadRating: 100
   TureRating: 500
   HappyRating: 1000
-  testscore: 0
 --- !u!222 &615270360883859931
 CanvasRenderer:
   m_ObjectHideFlags: 0
