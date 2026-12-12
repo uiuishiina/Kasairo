@@ -28,7 +28,7 @@ struct Varyings
 };
 
 // Toon用ライティング
-half3 CalculateToonLighting(
+/*half3 CalculateToonLighting(
     half3 normalWS,
     half3 viewDirWS,
     Light light,
@@ -96,7 +96,122 @@ half3 CalculateToonLighting(
         specColor * spec * attenuation;
 
     return (diffuseColor + specularColor) * light.color;
+}*/
+
+///--------追記---------
+// Toon用ライティング ,リム用
+half3 CalculateToonLighting(
+    half3 normalWS,
+    half3 viewDirWS,
+    Light light,
+    half3 baseColor)
+{
+    // 光源方向との内積
+    half NdotL = saturate(
+        dot(normalWS, light.direction)
+    );
+
+    // ライトの減衰と影
+    half attenuation =
+        light.distanceAttenuation *
+        light.shadowAttenuation;
+
+    half lightValue = NdotL * attenuation;
+
+    // --------------------------------
+    // 3段階 Toon Shadow
+    // --------------------------------
+
+    // 影から中間色
+    half shadowMask = smoothstep(
+        _ToonThreshold - _ToonSmoothness,
+        _ToonThreshold + _ToonSmoothness,
+        lightValue
+    );
+
+    // 中間色からハイライト
+    half highlightMask = smoothstep(
+        _ToonHighlightThreshold - _ToonSmoothness,
+        _ToonHighlightThreshold + _ToonSmoothness,
+        lightValue
+    );
+
+    // 3段階の色
+    half3 shadowColor = baseColor * _ShadowColor.rgb;
+    half3 midColor = baseColor * _MidColor.rgb;
+    half3 highlightColor = baseColor * _HighlightColor.rgb;
+
+    half3 diffuseColor = lerp(
+        shadowColor,
+        midColor,
+        shadowMask
+    );
+
+    diffuseColor = lerp(
+        diffuseColor,
+        highlightColor,
+        highlightMask
+    );
+
+    // --------------------------------
+    // Toon Specular
+    // --------------------------------
+
+    half3 halfDir = normalize(
+        light.direction + viewDirWS
+    );
+
+    half NdotH = saturate(
+        dot(normalWS, halfDir)
+    );
+
+    half specPower = lerp(
+        8.0,
+        128.0,
+        _Smoothness
+    );
+
+    half spec = pow(NdotH, specPower);
+
+    spec = step(
+        _ToonSpecularThreshold,
+        spec
+    );
+
+    half3 specColor = lerp(
+        half3(1, 1, 1),
+        baseColor,
+        _Metallic
+    );
+
+    half3 specularColor =
+        specColor * spec * attenuation;
+
+    // --------------------------------
+    // Rim Light
+    // --------------------------------
+
+    half rim = 1.0 - saturate(
+        dot(normalWS, viewDirWS)
+    );
+
+    rim = pow(rim, _RimPower);
+
+    half3 rimColor =
+        _RimColor.rgb * rim * _RimIntensity;
+
+    // --------------------------------
+    // 最終カラー
+    // --------------------------------
+
+    half3 finalColor =
+        diffuseColor +
+        specularColor +
+        rimColor;
+
+    return finalColor * light.color;
 }
+//-----------------------------
 
 // Vertex
 Varyings ToonVertex(Attributes input)
@@ -229,10 +344,23 @@ half4 ToonFragment(Varyings input) : SV_Target
 #endif
 
     // Ambient Light
+    //half3 ambient = SampleSH(normalWS);
+
+    //color += ambient * baseColor.rgb;
+
+    //---追記リム用-----
     half3 ambient = SampleSH(normalWS);
 
-    color += ambient * baseColor.rgb;
+// 環境光にも影色を反映
+    half3 ambientColor = lerp(
+    baseColor.rgb * _ShadowColor.rgb,
+    baseColor.rgb,
+    saturate(dot(normalWS, half3(0, 1, 0)))
+);
 
+    color += ambient * ambientColor;
+    //---------------
+    
     // Emission
 #if defined(_EMISSION)
 

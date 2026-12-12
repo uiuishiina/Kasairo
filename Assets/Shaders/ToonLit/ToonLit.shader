@@ -41,6 +41,21 @@ Shader "Custom/ToonLit"
 
         [Toggle]
         _ZWrite("ZWrite", Float) = 1
+
+
+        ///----------追記リム-------
+        // Toon Shadow
+        [HDR] _ShadowColor("Shadow Color", Color) = (0.35,0.4,0.6,1)
+        [HDR] _MidColor("Mid Color", Color) = (0.75,0.85,1,1)
+        [HDR] _HighlightColor("Highlight Color", Color) = (1,1,1,1)
+        
+        _ToonHighlightThreshold("Highlight Threshold", Range(0,1)) = 0.8
+        
+
+        // Rim Light
+        [HDR] _RimColor("Rim Color", Color) = (0.2,0.8,1,1)
+        _RimPower("Rim Power", Range(0.1,10)) = 3
+        _RimIntensity("Rim Intensity", Range(0,5)) = 1
     }
 
     SubShader

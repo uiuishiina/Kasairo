@@ -32,6 +32,18 @@ float _ToonThreshold;
 float _ToonSmoothness;
 float _ToonSpecularThreshold;
 
+
+//--追記リム----
+float4 _ShadowColor;
+float4 _MidColor;
+float4 _HighlightColor;
+
+float _ToonHighlightThreshold;
+
+float4 _RimColor;
+float _RimPower;
+float _RimIntensity;
+
 CBUFFER_END
 
 #endif
