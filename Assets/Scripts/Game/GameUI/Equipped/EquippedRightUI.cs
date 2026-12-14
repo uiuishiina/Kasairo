@@ -68,7 +68,7 @@ namespace Assets.Scripts.Game.GameUI.Equipped
         private void Update()
         {
             //Playerが割り当てられていない場合、飛ばす
-            if (PlayerPos.Count == 0) return;
+            if (PlayerPos.Count <= 0) return;
 
             bool overlapping = false;
 
