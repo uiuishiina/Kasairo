@@ -40,6 +40,13 @@ public class ShowerParticle : MonoBehaviour
     }
 
     /// <summary>
+    /// Paticleを再生
+    /// </summary>
+    public void StartParticle()
+    {
+        ParticleSystem.Play();
+    }
+    /// <summary>
     /// パーティクルシステムのCollisionの欄のCollidesWithに特定のLayerMaskがなければ登録する
     /// </summary>
     /// <param name="layernum">LayerMaskの数値</param>

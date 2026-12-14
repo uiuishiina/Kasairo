@@ -5,13 +5,27 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 {
     public class Valve : OtherObject
     {
-        [SerializeField] private List<Shower> showers;
+
+        private enum ValveType
+        {
+            ColorChange,    
+            OnOff           
+        }
+
+        [SerializeField] private ValveType valveType = ValveType.ColorChange;
+        [SerializeField] protected List<ShowerAction> showers;
+
 
         public override void ObjectAction(OwnedClothing myclothe)
         {
-            for (int i = 0;  i < showers.Count; i++)
+            foreach (ShowerAction shower in showers)
             {
-                showers[i].Func();
+                if (shower == null) continue;
+                switch (valveType)
+                {
+                    case ValveType.ColorChange: shower.Color(); break;
+                    case ValveType.OnOff: shower.Toggle(); break;
+                }
             }
         }
 

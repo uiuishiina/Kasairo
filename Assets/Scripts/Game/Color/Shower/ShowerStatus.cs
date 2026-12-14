@@ -11,9 +11,6 @@ public class ShowerStatus : MonoBehaviour
     //  循環するシャワーの色のリスト（順番を決める用）
     [SerializeField] private PrimaryColorState[] cycleColorList = {PrimaryColorState.Red, PrimaryColorState.Blue, PrimaryColorState.Yellow};
 
-    //  シャワーの色のリストを回すための変数
-    private int count = 0;
-    
     /// <summary>
     /// 読み取り専用のプロパティ
     /// </summary>
@@ -29,8 +26,8 @@ public class ShowerStatus : MonoBehaviour
         ShowerColor = color;
     }
 
-    public void SetIsShower(bool isShower)
+    public void SetIsShower(bool shower)
     {
-        IsShower = isShower;
+        IsShower = shower;
     }
 }
