@@ -1,6 +1,6 @@
 using Assets.Scripts.StaticObject;
+using Assets.Scripts.Utility;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 namespace Assets.Scripts.Game.GameUI.Result
@@ -56,7 +56,7 @@ namespace Assets.Scripts.Game.GameUI.Result
 
         private void OnEnable()
         {
-            TitleButton.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(TitleSceneName));
+            TitleButton.onClick.AddListener(() => SceneTransition.Instance_.Load(TitleSceneName));
             StageSelect.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(StageSceneName));
 
             

@@ -19,7 +19,7 @@ namespace Assets.Scripts.Game.GameUI.Score
             ScoreText = GetComponent<Text>();
         }
 
-        public void Start()
+        private void Start()
         {
             OnValidate();
             UpdateText(0);
@@ -27,9 +27,12 @@ namespace Assets.Scripts.Game.GameUI.Score
             GameUiManager.Instance_.ScoreManager.ScoreChangeEvent += UpdateText;
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
-            GameUiManager.Instance_.ScoreManager.ScoreChangeEvent -= UpdateText;
+            if(GameUiManager.Instance_ != null)
+            {
+                GameUiManager.Instance_.ScoreManager.ScoreChangeEvent -= UpdateText;
+            }
         }
 
         /// <summary>

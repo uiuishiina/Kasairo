@@ -34,6 +34,7 @@ namespace Assets.Scripts.Game.GameUI.Order
         private Queue<Image> StandByImage = new ();
         private List<Image> UsingImage = new ();
 
+
         private void Start()
         {
             ViewBox = GetComponent<ScrollRect>().content;
@@ -48,10 +49,13 @@ namespace Assets.Scripts.Game.GameUI.Order
             GameUiManager.Instance_.OrderManager.RemoveOrderEvent += RemoveOrderImage;
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
-            GameUiManager.Instance_.OrderManager.AddOrderEvent -= AddOrderImage;
-            GameUiManager.Instance_.OrderManager.RemoveOrderEvent -= RemoveOrderImage;
+            if(GameUiManager.Instance_ != null)
+            {
+                GameUiManager.Instance_.OrderManager.AddOrderEvent -= AddOrderImage;
+                GameUiManager.Instance_.OrderManager.RemoveOrderEvent -= RemoveOrderImage;
+            }
         }
 
         /// <summary>
@@ -61,8 +65,6 @@ namespace Assets.Scripts.Game.GameUI.Order
         public void AddOrderImage(Clothes clothes)
         {
             var useImage = StandByImage.Dequeue();
-
-            //useImageに画像やらマテリアルやらを渡す
 
             DisableKeyword(useImage.material);
             EnableKeyword(useImage.material, clothes);

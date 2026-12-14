@@ -22,9 +22,12 @@ namespace Assets.Scripts.Game.GameUI.Timer
             GameUiManager.Instance_.TimerManager.TimerChangeEvent += UpdateText;
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
-            GameUiManager.Instance_.TimerManager.TimerChangeEvent -= UpdateText;
+            if(GameUiManager.Instance_  != null)
+            {
+                GameUiManager.Instance_.TimerManager.TimerChangeEvent -= UpdateText;
+            }
         }
         /// <summary>
         /// タイマーのUI更新(イベント登録)

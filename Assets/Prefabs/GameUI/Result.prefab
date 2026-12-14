@@ -520,7 +520,7 @@ MonoBehaviour:
   RatingCharactor: {fileID: 418244519429525321}
   TitleButton: {fileID: 6699688532679688601}
   StageSelect: {fileID: 5329423145357434595}
-  TitleSceneName: aa
+  TitleSceneName: Title
   StageSceneName: rr
   BadRating: 100
   TureRating: 500
