@@ -905,7 +905,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14694e8d037008043bd262a3030f3e0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowerStatus
-  showerColor: 0
+  showerColor: 2
   isShower: 0
   cycleColorList: 010000000200000004000000
 --- !u!114 &979349479
@@ -1048,7 +1048,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Scripts.Game.OtherGameObject.CheckingClothing.ChestofDrawerType.ChestObject
   state_: 1
   type_: 2
-  _material: {fileID: 2100000, guid: 980ed5c9d48621d4a8e486e2f7048b94, type: 2}
+  _material: {fileID: 2100000, guid: c9b8711644f719246bdc7b7a6a3cc2b0, type: 2}
 --- !u!54 &2084885726
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1084,6 +1084,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1910374546308295515, guid: f70412d769439c648882485eb75f1d06, type: 3}
+      propertyPath: NoneMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 980ed5c9d48621d4a8e486e2f7048b94, type: 2}
     - target: {fileID: 6356005678957274669, guid: f70412d769439c648882485eb75f1d06, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

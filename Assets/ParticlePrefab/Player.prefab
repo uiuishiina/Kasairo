@@ -245,4 +245,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e84b25f2609375f4face3602586bc799, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OwnedClothing
-  NoneMaterial: {fileID: 0}
+  NoneMaterial: {fileID: 2100000, guid: 980ed5c9d48621d4a8e486e2f7048b94, type: 2}

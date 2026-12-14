@@ -48,7 +48,11 @@ namespace Assets.Scripts.Game.Player
             UmbrellaAction = StaticInputManager.Instance_.GetInputAction(
                           MapName.Player, "Interact");
 
-            var Cloth = this.GetComponent<OwnedClothing>();
+            var Cloth = GetComponent<PlayerBody>().OwnedClothing;
+            if(Cloth==null)
+            {
+                Debug.LogError("Cloth is Null!!");
+            }
 
             var Body = transform.Find("Body");
 

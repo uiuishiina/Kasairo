@@ -53,6 +53,8 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
 
             Model = null;
 
+            Debug.Log(Model);
+
             return true;
         }
 
