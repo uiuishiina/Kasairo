@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using Assets.Scripts.StaticObject;
+using Assets.Scripts.Utility;
 
 /// <summary>
 /// 真偽を表す 2 つの Button と関連する GameObject パネルの参照をまとめて保持するシリアライズ可能な構造体。
@@ -48,7 +49,7 @@ public class TitleUIManager : MonoBehaviour
             data.False_.onClick.AddListener(() => data.Panel_.SetActive(false));
         }
 
-        SceneChangeButton.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(NextSceneName));
+        SceneChangeButton.onClick.AddListener(() => SceneTransition.Instance_.Load(NextSceneName));
 
     }
     private void OnDisable()

@@ -11,35 +11,37 @@ public class PlayerBody : MonoBehaviour
 
     [SerializeField] int LayerMaskNum = 3;
 
-    OwnedClothing OwnedClothing = null;
+    OwnedClothing Clothing = null;
+
+    public OwnedClothing OwnedClothing => Clothing;
 
     Umbrella Umbrella = null;
 
     PlayerMoveInput MoveInput = null;
 
-    bool init = false;
+    bool Init = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        init = true;
-        OwnedClothing = GetComponent<OwnedClothing>();
-        if(OwnedClothing == null)
+        Init = true;
+        Clothing = GetComponent<OwnedClothing>();
+        if(Clothing == null)
         {
-            init = false;
+            Init = false;
             Debug.LogError("ˆß—Þ‚ÉŠÖ‚·‚éscript‚ª‚È‚¢");
         }
 
         Umbrella = GetComponent<Umbrella>();
         if(Umbrella == null)
         {
-            init = false;
+            Init = false;
             Debug.LogError("ŽP‚ª‚È‚¢");
         }
 
         MoveInput = GetComponent<PlayerMoveInput>();
         if (MoveInput == null)
         {
-            init = false;
+            Init = false;
             Debug.LogError("MoveInput‚ª‚È‚¢");
         }
     }
@@ -48,7 +50,7 @@ public class PlayerBody : MonoBehaviour
     {
         ShowerParticle particle = other.GetComponent<ShowerParticle>();
 
-        if (!init || Umbrella.IsUmbrella)
+        if (!Init || Umbrella.IsUmbrella)
         {
             particle.SubscriptionLayerMask(LayerMaskNum);
             return;
@@ -56,7 +58,7 @@ public class PlayerBody : MonoBehaviour
 
         MoveInput.EnterWaterDebuff();
 
-        if(OwnedClothing.Model != null)
+        if(Clothing.Model != null)
         {
             if (other.gameObject.TryGetComponent(out ShowerStatus shower))
             {
@@ -64,11 +66,11 @@ public class PlayerBody : MonoBehaviour
 
                 if (color == PrimaryColorState.None)
                 {
-                    OwnedClothing.ClearShower();
+                    Clothing.ClearShower();
                 }
                 else
                 {
-                    OwnedClothing.ShowerEnter(color);
+                    Clothing.ShowerEnter(color);
                 }
             }
         }
@@ -78,7 +80,7 @@ public class PlayerBody : MonoBehaviour
     {
         ShowerParticle particle = other.GetComponent<ShowerParticle>();
 
-        if (!init || Umbrella.IsUmbrella)
+        if (!Init || Umbrella.IsUmbrella)
         {
             particle.SubscriptionLayerMask(LayerMaskNum);
             return;
