@@ -1,10 +1,9 @@
 using Assets.Scripts.Game.GameUI;
+using Assets.Scripts.Game.GameUI.Result;
 using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
 
 namespace Assets.Scripts.Game.GameSystem
 {
@@ -24,6 +23,7 @@ namespace Assets.Scripts.Game.GameSystem
         private CancellationTokenSource PreparationToken;
         //開店中のカウントダウントークン
         private CancellationTokenSource CurrentlyOpenToken;
+
 
         private void Awake()
         {
@@ -78,6 +78,9 @@ namespace Assets.Scripts.Game.GameSystem
             CurrentlyOpenToken = null;
             //オーダーの追加処理を止める
             OrderManager.Instance.StopOrder();
+
+            //リザルトの表示
+            Result.Instance.gameObject.SetActive(true);
         }
 
         /// <summary>

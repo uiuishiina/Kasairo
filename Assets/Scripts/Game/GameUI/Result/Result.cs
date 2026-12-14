@@ -1,6 +1,6 @@
 using Assets.Scripts.StaticObject;
+using Assets.Scripts.Utility;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 namespace Assets.Scripts.Game.GameUI.Result
@@ -11,9 +11,10 @@ namespace Assets.Scripts.Game.GameUI.Result
     public class Result : MonoBehaviour
     {
         /// <summary>
-        /// ゲームUIマネージャー
+        /// リザルトのインスタンス
         /// </summary>
-        private GameUI.GameUiManager GameUiManager_;
+        public static Result Instance { get; private set; }
+
         [Header("スコア")]
         [SerializeField]Text ScoreText;
 
@@ -40,11 +41,22 @@ namespace Assets.Scripts.Game.GameUI.Result
         [SerializeField, Tooltip("星2の区分")] int TureRating;
         [SerializeField, Tooltip("星3の区分")] int HappyRating;
 
+        private void Awake()
+        {
+            if(Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+
+            gameObject.SetActive(false);
+        }
 
 
         private void OnEnable()
         {
-            TitleButton.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(TitleSceneName));
+            TitleButton.onClick.AddListener(() => SceneTransition.Instance_.Load(TitleSceneName));
             StageSelect.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(StageSceneName));
 
             
@@ -67,25 +79,26 @@ namespace Assets.Scripts.Game.GameUI.Result
             StageSelect.onClick.RemoveAllListeners();
 
         }
-        [Range(0, 1000), SerializeField] int testscore;
+
         /// <summary>
         /// 表示する星の数を計算
         /// </summary>
         /// <returns>星の数を返す</returns>
         int CalculateStars()
         {
-            //testscoreはプレイヤーの合計スコアに変更する
-            if (testscore >= HappyRating)
+            int score = GameUiManager.Instance_.ScoreManager.GetScorePoint;
+
+            if (score >= HappyRating)
             {
                 return 3;
             }
 
-            if (testscore >= TureRating)
+            if (score >= TureRating)
             {
                 return 2;
             }
 
-            if (testscore >= BadRating)
+            if (score >= BadRating)
             {
                 return 1;
             }
@@ -101,10 +114,8 @@ namespace Assets.Scripts.Game.GameUI.Result
         void ShowResult()
         {
             //実際のスコア
-            //ScoreText.text = GameUiManager_.ScoreManager.GetScorePoint.ToString();
-            //テスト用スコア
-            ScoreText.text = testscore.ToString();
-
+            ScoreText.text = GameUiManager.Instance_.ScoreManager.GetScorePoint.ToString();
+         
             int starCount = CalculateStars();
 
             //キャラクターの表示

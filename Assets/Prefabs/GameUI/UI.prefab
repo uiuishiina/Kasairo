@@ -155,7 +155,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: timer
+  m_Text: "\u958B\u5E97\u524D"
 --- !u!114 &1724918800384827859
 MonoBehaviour:
   m_ObjectHideFlags: 0

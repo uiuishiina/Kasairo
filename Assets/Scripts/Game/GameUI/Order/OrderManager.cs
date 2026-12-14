@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace Assets.Scripts.Game.GameUI.Order
 {
@@ -12,8 +11,8 @@ namespace Assets.Scripts.Game.GameUI.Order
         /// <summary>
         /// 表示内容を変える事を伝えるイベント
         /// </summary>
-        public event Action<Clothes> AddOrderEvent;
-        public event Action<int> RemoveOrderEvent;
+        public event Action<Clothes> AddOrderEvent = null;
+        public event Action<int> RemoveOrderEvent = null;
 
         /// <summary>
         /// オーダーの初期化
