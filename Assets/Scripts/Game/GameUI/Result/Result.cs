@@ -41,6 +41,15 @@ namespace Assets.Scripts.Game.GameUI.Result
         [SerializeField, Tooltip("星2の区分")] int TureRating;
         [SerializeField, Tooltip("星3の区分")] int HappyRating;
 
+        enum ResultFlag
+        {
+            Bad = 0,
+            Normal,
+
+            Good,
+            Best
+        }
+
         private void Awake()
         {
             if(Instance != null && Instance != this)
@@ -50,7 +59,11 @@ namespace Assets.Scripts.Game.GameUI.Result
             }
             Instance = this;
 
-            gameObject.SetActive(false);
+            for (int i = 0; i < RatingImage.Length; i++)
+            {
+                RatingImage[i].sprite = InActiveStar;
+                RatingImage[i].rectTransform.localScale = new Vector3(1f, 1f, 1f);
+            }
         }
 
 
@@ -59,18 +72,6 @@ namespace Assets.Scripts.Game.GameUI.Result
             TitleButton.onClick.AddListener(() => SceneTransition.Instance_.Load(TitleSceneName));
             StageSelect.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(StageSceneName));
 
-            
-            ShowResult();//リザルトの表示
-
-        }
-
-        private void Start()
-        {
-            for (int i = 0; i < RatingImage.Length; i++)
-            {
-                RatingImage[i].sprite = InActiveStar;
-                RatingImage[i].rectTransform.localScale = new Vector3(1f, 1f, 1f);
-            }
         }
 
         private void OnDisable()
@@ -84,26 +85,25 @@ namespace Assets.Scripts.Game.GameUI.Result
         /// 表示する星の数を計算
         /// </summary>
         /// <returns>星の数を返す</returns>
-        int CalculateStars()
+        ResultFlag CalculateStars(int score)
         {
-            int score = GameUiManager.Instance_.ScoreManager.GetScorePoint;
-
+            
             if (score >= HappyRating)
             {
-                return 3;
+                return ResultFlag.Best;
             }
 
             if (score >= TureRating)
             {
-                return 2;
+                return ResultFlag.Good;
             }
 
             if (score >= BadRating)
             {
-                return 1;
+                return ResultFlag.Normal;
             }
 
-            return 0;
+            return ResultFlag.Bad;
         }
 
         
@@ -111,40 +111,44 @@ namespace Assets.Scripts.Game.GameUI.Result
         /// <summary>
         /// スコアと評価の表示
         /// </summary>
-        void ShowResult()
+        public void ShowResult()
         {
+
+            var score = GameUiManager.Instance_.ScoreManager.GetScorePoint;
+
             //実際のスコア
-            ScoreText.text = GameUiManager.Instance_.ScoreManager.GetScorePoint.ToString();
-         
-            int starCount = CalculateStars();
+            ScoreText.text = score.ToString();
+
+            ResultFlag flag = CalculateStars(score);
 
             //キャラクターの表示
-            switch (starCount)
+            switch (flag)
             {
-                case 3:
+                case ResultFlag.Best:
                     RatingCharactor.sprite = CharactorSprite[2];
                     break;
-                case 2:
+                case ResultFlag.Good:
                     RatingCharactor.sprite = CharactorSprite[1];
                     break;
-                case 1:
-                    RatingCharactor.sprite = CharactorSprite[0];
-                    break;
-                case 0:
+                default:
                     RatingCharactor.sprite = CharactorSprite[0];
                     break;
             }
+
+            int count = (int)flag;
+
             //評価の星の表示
             for (int i = 0; i < RatingImage.Length; i++)
             {
-                RatingImage[i].sprite =
-                    i < starCount ? ActiveStar : InActiveStar;
-                if(RatingImage[i].sprite == ActiveStar)
+                if(count >= 1)
                 {
+                    RatingImage[i].sprite = ActiveStar;
                     RatingImage[i].rectTransform.localScale = new Vector3(1.5f, 1.5f, 1.5f);
+                    count--;
                 }
                 else
                 {
+                    RatingImage[i].sprite = InActiveStar;
                     RatingImage[i].rectTransform.localScale = new Vector3(1f, 1f, 1f);
                 }
             }

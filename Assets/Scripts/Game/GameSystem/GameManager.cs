@@ -39,6 +39,7 @@ namespace Assets.Scripts.Game.GameSystem
 
         private void Start()
         {
+            Result.Instance.gameObject.SetActive(false);
             GameUiManager.Instance_.Initialization(BusinessHoursTime);
         }
 
@@ -81,6 +82,7 @@ namespace Assets.Scripts.Game.GameSystem
 
             //リザルトの表示
             Result.Instance.gameObject.SetActive(true);
+            Result.Instance.ShowResult();//リザルトの表示
         }
 
         /// <summary>
