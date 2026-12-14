@@ -1,29 +1,33 @@
-using Assets.Scripts.Game.OtherGameObject.CheckingClothing;
 using Assets.Utility.Time;
 using UnityEngine;
-using UnityEngine.SearchService;
 [RequireComponent(typeof(OwnedClothing), typeof(Umbrella), typeof(PlayerMoveInput))]
 public class PlayerBody : MonoBehaviour
 {
     [SerializeField] float DebuffTime = 0;//playerの移動速度が下がる時間
 
-    [SerializeField] float ShowerLifeTime = 2;
+    [SerializeField] int LayerMaskNum = 3;//PaticleSystemのColliderModuleに登録するLayerの番号
 
-    [SerializeField] int LayerMaskNum = 3;
+    const int MultipleNum = 2;//playerの移動速度が下がる時間に掛ける倍数
 
-    OwnedClothing Clothing = null;
+    const int LimitDebuffTime = 5;//playerの移動速度が下がる時間の上限
 
+    OwnedClothing Clothing = null;//PlayerBodyとPlayerAttackInputで使うOwnedClothingクラス
+
+    /// <summary>
+    /// PlayerAttackInputが参照するプロパティ変数
+    /// </summary>
     public OwnedClothing OwnedClothing => Clothing;
 
-    Umbrella Umbrella = null;
+    Umbrella Umbrella = null;//傘の開閉をBodyで見るための変数
 
-    PlayerMoveInput MoveInput = null;
+    PlayerMoveInput MoveInput = null;//移動速度が下がる処理をBodyでするための変数
 
-    bool Init = false;
+    bool Init = false;//必要なクラスがすべて取得できているかどうかを判定する変数
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Init = true;
+        //処理するのに必要なクラスを取得する(どれか1つでも持っていなかったらInitがfalseになる)
         Clothing = GetComponent<OwnedClothing>();
         if(Clothing == null)
         {
@@ -50,6 +54,7 @@ public class PlayerBody : MonoBehaviour
     {
         ShowerParticle particle = other.GetComponent<ShowerParticle>();
 
+        //傘が開いていたらPaticleSystemのColliderModuleにLayerを登録して処理を終わる
         if (!Init || Umbrella.IsUmbrella)
         {
             particle.SubscriptionLayerMask(LayerMaskNum);
@@ -58,6 +63,7 @@ public class PlayerBody : MonoBehaviour
 
         MoveInput.EnterWaterDebuff();
 
+        //playerが衣類のモデルを持っていたら色を変える
         if(Clothing.Model != null)
         {
             if (other.gameObject.TryGetComponent(out ShowerStatus shower))
@@ -66,10 +72,12 @@ public class PlayerBody : MonoBehaviour
 
                 if (color == PrimaryColorState.None)
                 {
+                    //Noneなら白くする
                     Clothing.ClearShower();
                 }
                 else
                 {
+                    //Noneでなければシャワーの色を衣類に反映させる
                     Clothing.ShowerEnter(color);
                 }
             }
@@ -80,17 +88,20 @@ public class PlayerBody : MonoBehaviour
     {
         ShowerParticle particle = other.GetComponent<ShowerParticle>();
 
+        //シャワーを浴びている最中に傘を開いたら、PaticleSystemのColliderModuleにLayerを登録して処理を終わる
         if (!Init || Umbrella.IsUmbrella)
         {
             particle.SubscriptionLayerMask(LayerMaskNum);
             return;
         }
 
+        //傘が閉じていたら、Layerを削除する
         particle.RemoveLayerMask(LayerMaskNum);
 
-        if (DebuffTime >= 5)
+        //移動速度が下がる時間が上限を上回らないようにする
+        if (DebuffTime >= LimitDebuffTime)
         {
-            DebuffTime = 5;
+            DebuffTime = LimitDebuffTime;
         }
         else
         {
@@ -102,12 +113,15 @@ public class PlayerBody : MonoBehaviour
     {
         ShowerParticle particle = other.GetComponent<ShowerParticle>();
 
+        //シャワーから出たら、、Layerを削除する
         particle.RemoveLayerMask(LayerMaskNum);
 
-        int time = Mathf.RoundToInt(DebuffTime) * 2;
+        int time = Mathf.RoundToInt(DebuffTime) * MultipleNum;
 
+        //移動速度に指定した倍数を掛けた数をMoveInput側の関数に渡す
         MoveInput.ExitWaterDebuff(time);
 
+        //シャワーを浴びた時間をリセットする
         DebuffTime = 0;
     }
 }
