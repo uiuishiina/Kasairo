@@ -4,27 +4,41 @@ using UnityEngine;
 public class ShowerParticle : MonoBehaviour
 {
     private Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower Shower;
+    private ParticleSystem ParticleSystem;
     private ParticleSystemRenderer ParticleSystemRenderer;
     private ParticleSystem.CollisionModule CollisionModule;
 
     private const int LayerMaskCheck = 0;
     private void Awake()
     {
-        var particlesystem = GetComponentInChildren<ParticleSystem>();
-        if(particlesystem==null)
+        ParticleSystem = GetComponentInChildren<ParticleSystem>();
+        if(ParticleSystem == null)
         {
             Debug.LogError("particlesystem is null!!");
         }
-        CollisionModule = particlesystem.collision;
+        CollisionModule = ParticleSystem.collision;
         ParticleSystemRenderer = GetComponent<ParticleSystemRenderer>();
         Shower = GetComponent<Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower>();
     }
 
+    /// <summary>
+    /// 色をParticleに反映する
+    /// </summary>
+    /// <param name="color">反映する色</param>
     public void ChangeParticleColor(PrimaryColorState color)
     {
         Material material = ParticleSystemRenderer.material;
         material.color = StaticColorManager.Instance_.ColorSettings[(ColorState) color];
     }
+
+    /// <summary>
+    /// Particleを止める
+    /// </summary>
+    public void StopParticle()
+    {
+        ParticleSystem.Stop();
+    }
+
     /// <summary>
     /// パーティクルシステムのCollisionの欄のCollidesWithに特定のLayerMaskがなければ登録する
     /// </summary>

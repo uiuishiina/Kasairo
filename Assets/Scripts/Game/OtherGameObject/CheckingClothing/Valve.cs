@@ -1,20 +1,18 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 {
     public class Valve : OtherObject
     {
-        [SerializeField] private UnityEvent func = null;
+        [SerializeField] private List<Shower> showers;
 
-        private void Start()
-        {
-            ObjectAction(null);
-        }
         public override void ObjectAction(OwnedClothing myclothe)
         {
-            func.Invoke();
+            for (int i = 0;  i < showers.Count; i++)
+            {
+                showers[i].Func();
+            }
         }
 
     }

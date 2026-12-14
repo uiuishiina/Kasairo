@@ -1,26 +1,25 @@
 using Assets.Scripts.Game.OtherGameObject.CheckingClothing;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ShowerAction : MonoBehaviour
 {
+    [SerializeField] private UnityEvent func;
     private Shower Shower;
+    private int count;
 
     private void Awake()
     {
         Shower = GetComponent<Shower>();
     }
-    public void ChangeParticleColor(PrimaryColorState color)
-    {
-        Shower.SetShowerParticle.ChangeParticleColor(color);
-    }
 
     /// <summary>
     /// シャワーのオン、オフ切り替えの関数
     /// </summary>
-    public void ToggleShower()
-    {
-        Shower.SetShowerStatus.SetIsShower() = !isShower;
-    }
+    //public void ToggleShower()
+    //{
+    //    Shower.SetShowerStatus.SetIsShower() = !isShower;
+    //}
 
     /// <summary>
     /// シャワーの色を赤に
@@ -49,10 +48,10 @@ public class ShowerAction : MonoBehaviour
     /// <summary>
     /// シャワーの色を順番に変えていく関数
     /// </summary>
-    public void CicleShowerColor()
-    {
-        count = count % cycleColorList.Length;
-        showerColor = cycleColorList[count];
-        count++;
-    }
+    //public void CicleShowerColor()
+    //{
+    //    count = count % cycleColorList.Length;
+    //    showerColor = cycleColorList[count];
+    //    count++;
+    //}
 }

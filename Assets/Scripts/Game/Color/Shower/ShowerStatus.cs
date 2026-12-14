@@ -17,7 +17,7 @@ public class ShowerStatus : MonoBehaviour
     /// <summary>
     /// 読み取り専用のプロパティ
     /// </summary>
-    public PrimaryColorState GetShowerColor => ShowerColor;
+    public PrimaryColorState CurrentColor => ShowerColor;
 
     /// <summary>
     /// 読み取り専用のプロパティ

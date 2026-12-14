@@ -20,7 +20,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 
         public void ChangeParticleColor()
         {
-            ShowerAction.ChangeParticleColor(ShowerStatus.GetShowerColor);
+            ShowerAction.ChangeParticleColor(ShowerStatus.CurrentColor);
         }
     }
 }
