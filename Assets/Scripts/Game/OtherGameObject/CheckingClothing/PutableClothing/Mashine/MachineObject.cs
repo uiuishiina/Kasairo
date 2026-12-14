@@ -22,31 +22,43 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         /// 機械のオブジェクトがクールタイム中かを判定する関数
         /// </summary>
         /// <returns>使えるかどうか(まだ使えないならtrue、もう使えるならfalse)</returns>
-        protected bool iscool()
+        protected bool IsCool()
         {
-            if (Time > 0)
-            {
-                return true;
-            }
-
-            Time = CoolTime;
-
-            return false;
+            return Time > 0;
         }
 
+        /// <summary>
+        /// Playerが衣類を機械オブジェクトに入れた瞬間にクールタイム中にする
+        /// </summary>
+        void ApplyCoolTime()
+        {
+            //クールタイムを終えているならクールタイムを設ける
+            if (!IsCool()) Time = CoolTime;
+        }
+        /// <summary>
+        /// 機械オブジェクトの共通処理(playerが衣類を置いたり取ったりする)
+        /// </summary>
+        /// <param name="ownedClothing"></param>
         public override void ObjectAction(OwnedClothing ownedClothing)
         {
+            //機械オブジェクト側が衣類を持っているかどうか
             if (HasClothes())
             {
+                //playerが衣類を持っているかどうか(持っていないなら処理する)
                 if (!Check(ownedClothing))
                 {
+                    //playerが機械オブジェクトから衣類を取る
                     GetCloth(ownedClothing);
                 }
             }
             else
             {
+                //playerが衣類を持っているかどうか(持っているなら処理する)
                 if (Check(ownedClothing))
                 {
+                    //機械オブジェクトにクールタイムを設ける
+                    ApplyCoolTime();
+                    //playerが機械オブジェクトに衣類を置く
                     PutCloth(ownedClothing);
                 }
             }
@@ -54,6 +66,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
 
         private void Update()
         {
+            //クールタイムが0を下回らないようにする
             if (Time <= 0)
             {
                 Time = 0;

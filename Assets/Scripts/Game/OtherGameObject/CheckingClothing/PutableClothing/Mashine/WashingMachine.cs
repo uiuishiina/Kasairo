@@ -13,15 +13,17 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         /// <param name="ownedClothing">playerの衣類</param>
         public override void ObjectAction(OwnedClothing ownedClothing)
         {
-            if (iscool()) return;
+            //クールタイム中かを判定する
+            if (IsCool()) return;
 
+            //上書きする前のObjectAction処理を実行させる
             base.ObjectAction(ownedClothing);
 
+            //機械オブジェクト側が衣類を持っているかどうかを判定する
             if (Model == null) return;
 
+            //マテリアルの色をNoneにする
             Model.PaintClear();
-
-            Debug.Log(Model._clothes.PaintedColor);
         }
     }
 }

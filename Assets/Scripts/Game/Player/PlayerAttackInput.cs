@@ -7,9 +7,9 @@ using Assets.Scripts.Game.OtherGameObject;
 /// </summary>
 public class PlayerAttackInput 
 {
-    readonly Transform P_Body;
+    readonly Transform PlayerBody;
 
-    readonly float P_Range;
+    readonly float PlayerRange;
 
     readonly OwnedClothing OwnedClothing;
     /// <summary>
@@ -18,9 +18,9 @@ public class PlayerAttackInput
     /// <param name="body">Playerの体として定義しているもの</param>
     public PlayerAttackInput(Transform body,float range,OwnedClothing myclothe)
     {
-        P_Body = body;
+        PlayerBody = body;
 
-        P_Range = range;
+        PlayerRange = range;
 
         OwnedClothing = myclothe;
     }
@@ -30,7 +30,7 @@ public class PlayerAttackInput
     /// <param name="cont">登録したキーの入力値</param>
     public void Attack(InputAction.CallbackContext cont)
     {
-        var obj = DotJudge.GetObj(P_Body,P_Range);
+        var obj = DotJudge.GetObj(PlayerBody,PlayerRange);
 
         if (obj==null) return;
 
