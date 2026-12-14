@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class ShowerParticle : MonoBehaviour
 {
-    private Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower Shower;
     private ParticleSystem ParticleSystem;
     private ParticleSystemRenderer ParticleSystemRenderer;
     private ParticleSystem.CollisionModule CollisionModule;
@@ -18,7 +17,6 @@ public class ShowerParticle : MonoBehaviour
         }
         CollisionModule = ParticleSystem.collision;
         ParticleSystemRenderer = GetComponent<ParticleSystemRenderer>();
-        Shower = GetComponent<Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower>();
     }
 
     /// <summary>

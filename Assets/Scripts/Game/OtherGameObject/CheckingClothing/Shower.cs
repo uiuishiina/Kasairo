@@ -1,5 +1,3 @@
-using Assets.Scripts.StaticObject;
-using UnityEngine;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 {

@@ -9,11 +9,12 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
         private enum ValveType
         {
             ColorChange,    
-            OnOff           
+            OnOff,
+            Both
         }
 
         [SerializeField] private ValveType valveType = ValveType.ColorChange;
-        [SerializeField] protected List<ShowerAction> showers;
+        [SerializeField] private List<ShowerAction> showers;
 
 
         public override void ObjectAction(OwnedClothing myclothe)
@@ -23,8 +24,9 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
                 if (shower == null) continue;
                 switch (valveType)
                 {
-                    case ValveType.ColorChange: shower.Color(); break;
+                    case ValveType.ColorChange: shower.NextColor(); break;
                     case ValveType.OnOff: shower.Toggle(); break;
+                    case ValveType.Both: shower.NextColor(); shower.Toggle(); break;
                 }
             }
         }

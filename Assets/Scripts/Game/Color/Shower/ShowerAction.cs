@@ -24,25 +24,17 @@ public class ShowerAction : MonoBehaviour
     /// <summary>
     /// ƒVƒƒƒ[‚ÌF‚ğ‡”Ô‚É•Ï‚¦‚Ä‚¢‚­ŠÖ”
     /// </summary>
-    public void Color(PrimaryColorState num)
+    public void NextColor()
     {
-        //switch (num)
-        //{
-        //    case 1:
-        //        Shower.ChangeColor(PrimaryColorState.Blue);
+        int current = (int)Shower.SetShowerStatus.CurrentColor;
 
-        //        break;
+        int next = current << 1;
 
-        //    case 2:
-        //        Shower.ChangeColor(PrimaryColorState.Yellow);
-        //        break;
+        if (next == 0 || next > (int)PrimaryColorState.Yellow)
+        {
+            next = (int)PrimaryColorState.Red;
+        }
 
-        //    case 4:
-        //        Shower.ChangeColor(PrimaryColorState.Red);
-        //        break;
-
-        //    default:
-        //        break;
-        //}
+        Shower.ChangeColor((PrimaryColorState)next);
     }
 }
