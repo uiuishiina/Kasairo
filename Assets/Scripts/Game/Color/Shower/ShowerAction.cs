@@ -12,29 +12,19 @@ public class ShowerAction : MonoBehaviour
     }
 
     /// <summary>
+    /// シャワーの色を順番に変えていく関数
+    /// </summary>
+    public void NextColor()
+    {
+        Shower.ChangeColor();
+    }
+
+    /// <summary>
     /// シャワーのオン、オフ切り替えの関数
     /// </summary>
     public void Toggle()
     {
         IsShower = !IsShower;
         Shower.SetIsShower(IsShower);
-    }
-
-
-    /// <summary>
-    /// シャワーの色を順番に変えていく関数
-    /// </summary>
-    public void NextColor()
-    {
-        int current = (int)Shower.SetShowerStatus.CurrentColor;
-
-        int next = current << 1;
-
-        if (next == 0 || next > (int)PrimaryColorState.Yellow)
-        {
-            next = (int)PrimaryColorState.Red;
-        }
-
-        Shower.ChangeColor((PrimaryColorState)next);
     }
 }

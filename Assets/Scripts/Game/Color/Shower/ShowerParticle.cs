@@ -16,7 +16,7 @@ public class ShowerParticle : MonoBehaviour
             Debug.LogError("particlesystem is null!!");
         }
         CollisionModule = ParticleSystem.collision;
-        ParticleSystemRenderer = GetComponent<ParticleSystemRenderer>();
+        ParticleSystemRenderer = GetComponentInChildren<ParticleSystemRenderer>();
     }
 
     /// <summary>
@@ -26,7 +26,8 @@ public class ShowerParticle : MonoBehaviour
     public void ChangeParticleColor(PrimaryColorState color)
     {
         Material material = ParticleSystemRenderer.material;
-        material.color = StaticColorManager.Instance_.ColorSettings[(ColorState) color];
+        material.color = StaticColorManager.Instance_.ColorSettings[(ColorState)color];
+
     }
 
     /// <summary>
