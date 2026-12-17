@@ -1,7 +1,10 @@
+﻿using R3;
+using UnityEngine;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 {
-    public class Shower : CheckClothingObject
+    [RequireComponent(typeof(ShowerParticle),typeof(ShowerStatus))]
+    public class Shower : MonoBehaviour
     {
         private ShowerStatus ShowerStatus;
         private ShowerParticle ShowerParticle;        
@@ -35,10 +38,10 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
             }
         }
 
-        public void SetIsShower(bool shower)
+        public void ToggleShower()
         {
-            ShowerStatus.SetIsShower(shower);
-            if (shower)
+            ShowerStatus.ToggleShower();
+            if (ShowerStatus.GetIsShower)
             {
                 ShowerParticle.StartParticle();
             }

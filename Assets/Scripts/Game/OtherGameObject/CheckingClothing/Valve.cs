@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
@@ -14,19 +14,19 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
         }
 
         [SerializeField] private ValveType valveType = ValveType.ColorChange;
-        [SerializeField] private List<ShowerAction> showers;
+        [SerializeField] private List<Shower> showers;
 
 
         public override void ObjectAction(OwnedClothing myclothe)
         {
-            foreach (ShowerAction shower in showers)
+            foreach (Shower shower in showers)
             {
                 if (shower == null) continue;
                 switch (valveType)
                 {
-                    case ValveType.ColorChange: shower.NextColor(); break;
-                    case ValveType.OnOff: shower.Toggle(); break;
-                    case ValveType.Both: shower.NextColor(); shower.Toggle(); break;
+                    case ValveType.ColorChange: shower.ChangeColor(); break;
+                    case ValveType.OnOff: shower.ToggleShower(); break;
+                    case ValveType.Both: shower.ChangeColor(); shower.ToggleShower(); break;
                 }
             }
         }
