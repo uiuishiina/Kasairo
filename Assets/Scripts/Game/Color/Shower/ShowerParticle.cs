@@ -25,7 +25,7 @@ public class ShowerParticle : MonoBehaviour
     /// <param name="color">îΩâfÇ∑ÇÈêF</param>
     public void ChangeParticleColor(PrimaryColorState color)
     {
-        Material material = ParticleSystemRenderer.material;
+        Material material = ParticleSystemRenderer.trailMaterial;
         material.color = StaticColorManager.Instance_.ColorSettings[(ColorState)color];
 
     }
