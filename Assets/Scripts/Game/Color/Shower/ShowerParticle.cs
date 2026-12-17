@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.StaticObject;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShowerParticle : MonoBehaviour
@@ -30,6 +29,11 @@ public class ShowerParticle : MonoBehaviour
 
     private void OnEnable()
     {
+        if (ParticleSystemRenderer.trailMaterial == null)
+        {
+            Debug.LogError("ParticleSystemRenderer.trailMaterial is null!!");
+            return;
+        }
         //  マテリアルのインスタンスをコピー
         trailMaterial = new Material(ParticleSystemRenderer.trailMaterial);    
     }
@@ -37,7 +41,7 @@ public class ShowerParticle : MonoBehaviour
     private void OnDisable()
     {
         //  インスタンスのコピーを破棄
-        trailMaterial.IsDestroyed();
+        Destroy(trailMaterial);
     }
 
     /// <summary>
@@ -51,20 +55,20 @@ public class ShowerParticle : MonoBehaviour
     }
 
     /// <summary>
-    /// Particleを止める
+    /// Particleの再生停止
     /// </summary>
-    public void StopParticle()
+    public void SwitchParticle(bool isShower)
     {
-        ParticleSystem.Stop();
+        if (isShower)
+        {
+            ParticleSystem.Play();
+        }
+        else
+        {
+            ParticleSystem.Stop();
+        }
     }
 
-    /// <summary>
-    /// Paticleを再生
-    /// </summary>
-    public void StartParticle()
-    {
-        ParticleSystem.Play();
-    }
     /// <summary>
     /// パーティクルシステムのCollisionの欄のCollidesWithに特定のLayerMaskがなければ登録する
     /// </summary>

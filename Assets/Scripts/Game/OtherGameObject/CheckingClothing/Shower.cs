@@ -16,6 +16,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
         private void Start()
         {
             ShowerParticle.ChangeParticleColor(ShowerStatus.CurrentColor);
+            ShowerParticle.SwitchParticle(ShowerStatus.GetIsShower);
         }
 
         /// <summary>
@@ -46,14 +47,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
         public void ToggleShower()
         {
             ShowerStatus.ToggleShower();
-            if (ShowerStatus.GetIsShower)
-            {
-                ShowerParticle.StartParticle();
-            }
-            else
-            {
-                ShowerParticle.StopParticle();
-            }
+            ShowerParticle.SwitchParticle(ShowerStatus.GetIsShower);
         }
     }
 }
