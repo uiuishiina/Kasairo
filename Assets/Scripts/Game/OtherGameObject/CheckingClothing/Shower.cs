@@ -1,5 +1,4 @@
-﻿using R3;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
 {
@@ -19,6 +18,9 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
             ShowerParticle.ChangeParticleColor(ShowerStatus.CurrentColor);
         }
 
+        /// <summary>
+        /// シャワーの色を外から変える用の関数
+        /// </summary>
         public void ChangeColor()
         {
             if (ShowerStatus.CurrentColor == ShowerStatus.GetCycleColorList[0])
@@ -38,6 +40,9 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing
             }
         }
 
+        /// <summary>
+        /// シャワーのオンオフを外から切り替える用の関数
+        /// </summary>
         public void ToggleShower()
         {
             ShowerStatus.ToggleShower();

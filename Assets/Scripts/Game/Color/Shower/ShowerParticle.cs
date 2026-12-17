@@ -1,4 +1,5 @@
 ﻿using Assets.Scripts.StaticObject;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShowerParticle : MonoBehaviour
@@ -11,25 +12,32 @@ public class ShowerParticle : MonoBehaviour
     private const int LayerMaskCheck = 0;
     private void Awake()
     {
-        if(ParticleSystem == null)
+        ParticleSystem = GetComponentInChildren<ParticleSystem>();
+        if (ParticleSystem == null)
         {
             Debug.LogError("particlesystem is null!!");
             return;
         }
-        ParticleSystem = GetComponentInChildren<ParticleSystem>();
         CollisionModule = ParticleSystem.collision;
+
         ParticleSystemRenderer = GetComponentInChildren<ParticleSystemRenderer>();
+        if (ParticleSystemRenderer == null)
+        {
+            Debug.LogError("ParticleSystemRenderer is null!!");
+            return;
+        }
     }
 
     private void OnEnable()
     {
-        if(ParticleSystemRenderer.trailMaterial == null)
-        {
-            Debug.LogError("PaticleSystemRenderer.trailMaterial is null!!");
-            return;
-        }
         //  マテリアルのインスタンスをコピー
         trailMaterial = new Material(ParticleSystemRenderer.trailMaterial);    
+    }
+
+    private void OnDisable()
+    {
+        //  インスタンスのコピーを破棄
+        trailMaterial.IsDestroyed();
     }
 
     /// <summary>
