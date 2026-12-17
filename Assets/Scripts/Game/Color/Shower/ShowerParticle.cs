@@ -25,20 +25,18 @@ public class ShowerParticle : MonoBehaviour
             Debug.LogError("ParticleSystemRenderer is null!!");
             return;
         }
-    }
 
-    private void OnEnable()
-    {
         if (ParticleSystemRenderer.trailMaterial == null)
         {
             Debug.LogError("ParticleSystemRenderer.trailMaterial is null!!");
             return;
         }
-        //  マテリアルのインスタンスをコピー
-        trailMaterial = new Material(ParticleSystemRenderer.trailMaterial);    
+        //  マテリアルのインスタンスをコピーして、このシャワー専用にする
+        trailMaterial = new Material(ParticleSystemRenderer.trailMaterial);
+        ParticleSystemRenderer.trailMaterial = trailMaterial;
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         //  インスタンスのコピーを破棄
         Destroy(trailMaterial);
@@ -50,8 +48,8 @@ public class ShowerParticle : MonoBehaviour
     /// <param name="color">反映する色</param>
     public void ChangeParticleColor(PrimaryColorState color)
     {
+        if (trailMaterial == null) return;
         trailMaterial.color = StaticColorManager.Instance_.ColorSettings[(ColorState)color];
-        ParticleSystemRenderer.trailMaterial = trailMaterial;
     }
 
     /// <summary>
