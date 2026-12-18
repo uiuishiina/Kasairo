@@ -66,20 +66,23 @@ public class PlayerBody : MonoBehaviour
         //playerが衣類のモデルを持っていたら色を変える
         if(Clothing.Model != null)
         {
-            if (other.gameObject.TryGetComponent(out ShowerStatus shower))
-            {
-                PrimaryColorState color = shower.CurrentColor;
+            ShowerStatus shower = other.gameObject.GetComponent<ShowerStatus>();
 
-                if (color == PrimaryColorState.None)
-                {
-                    //Noneなら白くする
-                    Clothing.ClearShower();
-                }
-                else
-                {
-                    //Noneでなければシャワーの色を衣類に反映させる
-                    Clothing.ShowerEnter(color);
-                }
+            bool isshower = shower.GetIsShower;
+
+            if (!isshower) return;
+
+            PrimaryColorState color = shower.CurrentColor;
+
+            if (color == PrimaryColorState.None)
+            {
+                //Noneなら白くする
+                Clothing.ClearShower();
+            }
+            else
+            {
+                //Noneでなければシャワーの色を衣類に反映させる
+                Clothing.ShowerEnter(color);
             }
         }
     }
@@ -87,6 +90,12 @@ public class PlayerBody : MonoBehaviour
     void OnTriggerStay(Collider other)
     {
         ShowerParticle particle = other.GetComponent<ShowerParticle>();
+
+        ShowerStatus shower = other.gameObject.GetComponent<ShowerStatus>();
+
+        bool isshower = shower.GetIsShower;
+
+        if (!isshower) return;
 
         //シャワーを浴びている最中に傘を開いたら、PaticleSystemのColliderModuleにLayerを登録して処理を終わる
         if (!Init || Umbrella.IsUmbrella)
@@ -97,6 +106,19 @@ public class PlayerBody : MonoBehaviour
 
         //傘が閉じていたら、Layerを削除する
         particle.RemoveLayerMask(LayerMaskNum);
+
+        PrimaryColorState color = shower.CurrentColor;
+
+        if (color == PrimaryColorState.None)
+        {
+            //Noneなら白くする
+            Clothing.ClearShower();
+        }
+        else
+        {
+            //Noneでなければシャワーの色を衣類に反映させる
+            Clothing.ShowerEnter(color);
+        }
 
         //移動速度が下がる時間が上限を上回らないようにする
         if (DebuffTime >= LimitDebuffTime)
@@ -112,6 +134,12 @@ public class PlayerBody : MonoBehaviour
     void OnTriggerExit(Collider other)
     {
         ShowerParticle particle = other.GetComponent<ShowerParticle>();
+
+        ShowerStatus shower = other.gameObject.GetComponent<ShowerStatus>();
+
+        bool isshower = shower.GetIsShower;
+
+        if (!isshower) return;
 
         //シャワーから出たら、、Layerを削除する
         particle.RemoveLayerMask(LayerMaskNum);

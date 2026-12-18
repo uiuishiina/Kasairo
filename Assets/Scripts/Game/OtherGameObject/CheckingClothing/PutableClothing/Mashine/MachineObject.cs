@@ -30,7 +30,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         /// <summary>
         /// Playerが衣類を機械オブジェクトに入れた瞬間にクールタイム中にする
         /// </summary>
-        void ApplyCoolTime()
+        protected void ApplyCoolTime()
         {
             //クールタイムを終えているならクールタイムを設ける
             if (!IsCool()) Time = CoolTime;
