@@ -1,58 +1,100 @@
-using Assets.Scripts.StaticObject;
+ï»¿using Assets.Scripts.StaticObject;
 using UnityEngine;
 
 public class ShowerParticle : MonoBehaviour
 {
-    private Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower _shower;
-    private ParticleSystemRenderer _particleSystemRenderer;
-    private ParticleSystem.CollisionModule _collisionModule;
+    private ParticleSystem ParticleSystem;
+    private ParticleSystemRenderer ParticleSystemRenderer;
+    private ParticleSystem.CollisionModule CollisionModule;
+    private Material trailMaterial;
 
     private const int LayerMaskCheck = 0;
     private void Awake()
     {
-        var particlesystem = GetComponentInChildren<ParticleSystem>();
-        if(particlesystem==null)
+        ParticleSystem = GetComponentInChildren<ParticleSystem>();
+        if (ParticleSystem == null)
         {
             Debug.LogError("particlesystem is null!!");
+            return;
         }
-        _collisionModule = particlesystem.collision;
-        _particleSystemRenderer = GetComponent<ParticleSystemRenderer>();
-        _shower = GetComponent<Assets.Scripts.Game.OtherGameObject.CheckingClothing.Shower>();
+        CollisionModule = ParticleSystem.collision;
+
+        ParticleSystemRenderer = GetComponentInChildren<ParticleSystemRenderer>();
+        if (ParticleSystemRenderer == null)
+        {
+            Debug.LogError("ParticleSystemRenderer is null!!");
+            return;
+        }
+
+        if (ParticleSystemRenderer.trailMaterial == null)
+        {
+            Debug.LogError("ParticleSystemRenderer.trailMaterial is null!!");
+            return;
+        }
+        //  ãƒãƒ†ãƒªã‚¢ãƒ«ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ã‚³ãƒ”ãƒ¼ã—ã¦ã€ã“ã®ã‚·ãƒ£ãƒ¯ãƒ¼å°‚ç”¨ã«ã™ã‚‹
+        trailMaterial = new Material(ParticleSystemRenderer.trailMaterial);
+        ParticleSystemRenderer.trailMaterial = trailMaterial;
     }
 
-    public void ChangeParticleColor()
+    private void OnDestroy()
     {
-        Material material = _particleSystemRenderer.material;
-        material.color = StaticColorManager.Instance_.ColorSettings[(ColorState)_shower.ShowerStatus.CurrentColor];
+        //  ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ã‚³ãƒ”ãƒ¼ã‚’ç ´æ£„
+        Destroy(trailMaterial);
     }
+
     /// <summary>
-    /// ƒp[ƒeƒBƒNƒ‹ƒVƒXƒeƒ€‚ÌCollision‚Ì—“‚ÌCollidesWith‚É“Á’è‚ÌLayerMask‚ª‚È‚¯‚ê‚Î“o˜^‚·‚é
+    /// è‰²ã‚’Particleã«åæ˜ ã™ã‚‹
     /// </summary>
-    /// <param name="layernum">LayerMask‚Ì”’l</param>
+    /// <param name="color">åæ˜ ã™ã‚‹è‰²</param>
+    public void ChangeParticleColor(PrimaryColorState color)
+    {
+        if (trailMaterial == null) return;
+        trailMaterial.color = StaticColorManager.Instance_.ColorSettings[(ColorState)color];
+    }
+
+    /// <summary>
+    /// Particleã®å†ç”Ÿåœæ­¢
+    /// </summary>
+    public void SwitchParticle(bool isShower)
+    {
+        if (isShower)
+        {
+            ParticleSystem.Play();
+        }
+        else
+        {
+            ParticleSystem.Stop();
+        }
+    }
+
+    /// <summary>
+    /// ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ã‚·ã‚¹ãƒ†ãƒ ã®Collisionã®æ¬„ã®CollidesWithã«ç‰¹å®šã®LayerMaskãŒãªã‘ã‚Œã°ç™»éŒ²ã™ã‚‹
+    /// </summary>
+    /// <param name="layernum">LayerMaskã®æ•°å€¤</param>
     public void SubscriptionLayerMask(int layernum)
     {
-        //‚±‚±‚Åmask‚ÉcollidesWith‚É“o˜^‚µ‚Ä‚¢‚é“Á’è‚ÌLayerMask‚Ì”’l‚ğ&‰‰Z‚Å“ü‚ê‚é
-        int mask = _collisionModule.collidesWith.value & (1 << layernum);
+        //ã“ã“ã§maskã«collidesWithã«ç™»éŒ²ã—ã¦ã„ã‚‹ç‰¹å®šã®LayerMaskã®æ•°å€¤ã‚’&æ¼”ç®—ã§å…¥ã‚Œã‚‹
+        int mask = CollisionModule.collidesWith.value & (1 << layernum);
 
-        //‚·‚Å‚É“o˜^‚³‚ê‚Ä‚¢‚ê‚Îmask‚É“Á’è‚ÌLayerMask‚Ì”’l‚ª“ü‚é‚Ì‚Å‚±‚±‚Åˆ—‚ªI‚í‚é
+        //ã™ã§ã«ç™»éŒ²ã•ã‚Œã¦ã„ã‚Œã°maskã«ç‰¹å®šã®LayerMaskã®æ•°å€¤ãŒå…¥ã‚‹ã®ã§ã“ã“ã§å‡¦ç†ãŒçµ‚ã‚ã‚‹
         if (mask != LayerMaskCheck) return;
 
-        //‚È‚¯‚ê‚Î“Á’è‚ÌLayerMask‚ğ_collisionModule.collidesWith‚É“o˜^‚·‚é
-        _collisionModule.collidesWith += 1 << layernum;
+        //ãªã‘ã‚Œã°ç‰¹å®šã®LayerMaskã‚’_collisionModule.collidesWithã«ç™»éŒ²ã™ã‚‹
+        CollisionModule.collidesWith += 1 << layernum;
     }
     /// <summary>
-    /// ƒp[ƒeƒBƒNƒ‹ƒVƒXƒeƒ€‚ÌCollision‚Ì—“‚ÌCollidesWith‚É“Á’è‚ÌLayerMask‚ª‚ ‚ê‚Î‰ğœ‚·‚é
+    /// ãƒ‘ãƒ¼ãƒ†ã‚£ã‚¯ãƒ«ã‚·ã‚¹ãƒ†ãƒ ã®Collisionã®æ¬„ã®CollidesWithã«ç‰¹å®šã®LayerMaskãŒã‚ã‚Œã°è§£é™¤ã™ã‚‹
     /// </summary>
-    /// <param name="layernum">LayerMask‚Ì”’l</param>
+    /// <param name="layernum">LayerMaskã®æ•°å€¤</param>
     public void RemoveLayerMask(int layernum)
     {
-        //‚±‚±‚Åmask‚ÉcollidesWith‚É“o˜^‚µ‚Ä‚¢‚é“Á’è‚ÌLayerMask‚Ì”’l‚ğ&‰‰Z‚Å“ü‚ê‚é
-        int mask = _collisionModule.collidesWith.value & (1 << layernum);
+        //ã“ã“ã§maskã«collidesWithã«ç™»éŒ²ã—ã¦ã„ã‚‹ç‰¹å®šã®LayerMaskã®æ•°å€¤ã‚’&æ¼”ç®—ã§å…¥ã‚Œã‚‹
+        int mask = CollisionModule.collidesWith.value & (1 << layernum);
 
-        //‚·‚Å‚É‰ğœ‚³‚ê‚Ä‚¢‚ê‚Îmask‚É0‚ª“ü‚é‚Ì‚Å‚±‚±‚Åˆ—‚ªI‚í‚é
+        //ã™ã§ã«è§£é™¤ã•ã‚Œã¦ã„ã‚Œã°maskã«0ãŒå…¥ã‚‹ã®ã§ã“ã“ã§å‡¦ç†ãŒçµ‚ã‚ã‚‹
         if (mask == LayerMaskCheck) return;
 
-        //‚ ‚ê‚Î_collisionModule.collidesWith‚©‚ç“Á’è‚ÌLayerMask‚ğ‰ğœ‚·‚é
-        _collisionModule.collidesWith &= ~(1 << layernum);
+        //ã‚ã‚Œã°_collisionModule.collidesWithã‹ã‚‰ç‰¹å®šã®LayerMaskã‚’è§£é™¤ã™ã‚‹
+        CollisionModule.collidesWith &= ~(1 << layernum);
     }
 }
