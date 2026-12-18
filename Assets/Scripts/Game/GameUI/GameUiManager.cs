@@ -1,9 +1,11 @@
+using Assets.Scripts.Utility.StaticObjects;
+
 namespace Assets.Scripts.Game.GameUI
 {
     /// <summary>
     /// GameUiのマネージャー
     /// </summary>
-    public class GameUiManager : StaticObject.StaticObject<GameUiManager>
+    public class GameUiManager : StaticObject<GameUiManager>
     {
         /// <summary>
         /// スコアのマネージャー

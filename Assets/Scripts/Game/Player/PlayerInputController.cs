@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
-using Assets.Scripts.StaticObject;
 using System;
+using Assets.Scripts.Utility.StaticObjects;
 
 namespace Assets.Scripts.Game.Player
 {

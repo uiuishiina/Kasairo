@@ -1,4 +1,4 @@
-using Assets.Scripts.StaticObject;
+using Assets.Scripts.Utility.StaticObjects;
 using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.UI;

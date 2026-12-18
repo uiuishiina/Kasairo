@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Assets.Scripts.Game.OtherGameObject;
+using Assets.Scripts.Game.StageObject;
+using Assets.Scripts.Game.StageObject.CheckingClothing;
+using Assets.Scripts.Game.GameColor;
 
 /// <summary>
 /// playerがミシンなどのオブジェクトに触れたときの処理だけがあるクラス
@@ -34,7 +36,7 @@ public class PlayerAttackInput
 
         if (obj==null) return;
 
-        var otherobj = obj.GetComponent<OtherObject>();
+        var otherobj = obj.GetComponent<IStageObject>();
 
         if (otherobj == null) return;
 

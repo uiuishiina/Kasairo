@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace Assets.Scripts
+namespace Assets.Scripts.StageSelect
 {
     /// <summary>
     /// スクロールビューの自動化

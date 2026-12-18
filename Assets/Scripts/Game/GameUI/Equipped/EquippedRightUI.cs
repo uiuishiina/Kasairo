@@ -2,6 +2,8 @@ using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Assets.Scripts.Game.GameColor.Clothes;
+using Assets.Scripts.Game.GameColor;
 
 namespace Assets.Scripts.Game.GameUI.Equipped
 {
@@ -100,7 +102,7 @@ namespace Assets.Scripts.Game.GameUI.Equipped
             }
         }
 
-        public void ChangeClothes(Clothes clothes = null)
+        public void ChangeClothes(GameColor.Clothes.ClothData clothes = null)
         {
             if (clothes == null)         //次持つ服がない
             {
@@ -141,7 +143,7 @@ namespace Assets.Scripts.Game.GameUI.Equipped
         /// イメージを上げるだけ
         /// </summary>
         /// <param name="clothes">持たせるイメージ</param>
-        async UniTask ToHold(Clothes clothes)
+        async UniTask ToHold(GameColor.Clothes.ClothData clothes)
         {
             float timer = 0;
 
@@ -166,7 +168,7 @@ namespace Assets.Scripts.Game.GameUI.Equipped
         /// イメージを下げて上げる
         /// </summary>
         /// <param name="clothes">持たせるイメージ</param>
-        async UniTask Change(Clothes clothes)
+        async UniTask Change(GameColor.Clothes.ClothData clothes)
         {
             await NotOwning();
 
@@ -198,7 +200,7 @@ namespace Assets.Scripts.Game.GameUI.Equipped
         }
 
         //マテリアルの　服の種類・色のセット
-        private void EnableKeyword(Material material, Clothes clothes)
+        private void EnableKeyword(Material material, GameColor.Clothes.ClothData clothes)
         {
             //種類の設定
             switch (clothes.CurrentClothingType)

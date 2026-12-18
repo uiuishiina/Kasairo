@@ -231,7 +231,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBody
   DebuffTime: 0
-  ShowerLifeTime: 0.5
   LayerMaskNum: 3
 --- !u!114 &1910374546308295515
 MonoBehaviour:

@@ -1,4 +1,3 @@
-using Assets.Utility.Time;
 using System;
 
 namespace Assets.Scripts.Game.GameUI.Timer

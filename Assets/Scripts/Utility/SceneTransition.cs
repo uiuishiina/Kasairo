@@ -1,8 +1,6 @@
 using Assets.Scripts.Game.GameSystem;
-using DG.Tweening.Core.Easing;
-using Unity.VisualScripting;
+using Assets.Scripts.Utility.StaticObjects;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -11,7 +9,7 @@ namespace Assets.Scripts.Utility
     /// <summary>
     /// シーンを切り替えるためのクラス
     /// </summary>
-    public class SceneTransition : StaticObject.StaticObject<SceneTransition>
+    public class SceneTransition : StaticObject<SceneTransition>
     {
         /// <summary>
         /// フェードのアニメーション

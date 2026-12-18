@@ -1,8 +1,7 @@
-using Assets.Scripts.Game.OtherGameObject;
-using Assets.Scripts.Game.OtherGameObject.CheckingClothing;
-using Assets.Scripts.Game.OtherGameObject.CheckingClothing.ChestofDrawerType;
-using Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingObject;
-using Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingObject.Mashine;
+using Assets.Scripts.Game.StageObject;
+using Assets.Scripts.Game.StageObject.CheckingClothing;
+using Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing;
+using Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashine;
 using System;
 using UnityEngine;
 /// <summary>
@@ -44,10 +43,10 @@ namespace Assets.Scripts.Game.GameUI.Interact
         private InteractDetector Detector;
 
         // 現在の対象
-        public OtherObject CurrentTarget { get; private set; }
+        public IStageObject CurrentTarget { get; private set; }
 
         // 対象変更イベント
-        public event Action<OtherObject> OnTargetChanged;
+        public event Action<IStageObject> OnTargetChanged;
 
 
         private void Update()
@@ -63,7 +62,7 @@ namespace Assets.Scripts.Game.GameUI.Interact
         {
             if (Detector == null) return;
 
-            OtherObject detected = Detector.Detect();
+            IStageObject detected = Detector.Detect();
 
             // 対象が変わっていない場合
             if (CurrentTarget == detected) return;
@@ -78,7 +77,7 @@ namespace Assets.Scripts.Game.GameUI.Interact
         /// <summary>
         /// インタラクト対象の種類を取得
         /// </summary>
-        public InteractType GetInteractType(OtherObject target)
+        public InteractType GetInteractType(IStageObject target)
         {
             if (target == null) return InteractType.None;
 

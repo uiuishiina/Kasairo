@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Assets.Utility.Time
+namespace Assets.Scripts.Utility
 {
     /// <summary>
     /// ゲーム内時間
