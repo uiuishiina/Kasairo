@@ -3,139 +3,96 @@ using Assets.Scripts.Game.OtherGameObject.CheckingClothing;
 using Assets.Scripts.Game.OtherGameObject.CheckingClothing.ChestofDrawerType;
 using Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingObject;
 using Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingObject.Mashine;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
-using UnityEngine.UI;
-
 /// <summary>
-/// インタラクト用データ構造体
+/// ステージにあるオブジェクトの種類取得用キー
+/// </summary>
+public enum InteractType
+{
+    None,
+    Chest,
+    Delivery,
+    Desk,
+    WashingMachine,
+    TrashBox,
+    Valve
+}
+/// <summary>
+/// 画面に表示する内容
 /// </summary>
 [System.Serializable]
-public struct WorldToUIData
+public class InteractData
 {
-    [Header("対象オブジェクト")] public Transform TargetObject;
-    [Header("対象UI")] public RectTransform TargetRectTransform;
-    [Header("オフセット")] public Vector2 OffSet;
+    [Header("インタラクトの種類")] public InteractType Type;
+
+    [Header("対象名")] public string Name;
+
+    [Header("操作説明")] public string Message;
 }
+
 
 namespace Assets.Scripts.Game.GameUI.Interact
 {
     /// <summary>
-    /// インタラクト実行クラス
+    /// インタラクト管理クラス
     /// </summary>
-    public class InteractManager : StaticObject.StaticObject<InteractManager>
+    public class InteractManager : MonoBehaviour
     {
-        //UIの表示位置計算用
-        [SerializeField, Header("メインカメラ")] private Camera MainCamera;
-        [SerializeField, Header("全体Canvas")] private Canvas TargetCanvas;
-        RectTransform CanvasRectTransform;
-        Camera UICamera;
+        [Header("検出クラス")]
+        [SerializeField]
+        private InteractDetector Detector;
+
+        // 現在の対象
+        public OtherObject CurrentTarget { get; private set; }
+
+        // 対象変更イベント
+        public event Action<OtherObject> OnTargetChanged;
 
 
-        //プレイヤーの前にあるオブジェクト表示用
-        [SerializeField, Header("プレイヤーの判定位置")] private Transform PlayerBody;
-        [Header("判定距離")] private const float range = 5.0f;
-        GameObject obj;
-        OtherObject Otherobj = null;
-
-
-        //表示するデータなど
-        [SerializeField] private WorldToUIData TargetList;
-        [SerializeField, Header("対象名を表示するUI Text")] private Text TargetNameText;
-
-
-        private void Awake()
+        private void Update()
         {
-            if (PlayerBody == null || TargetNameText == null || TargetCanvas == null)
-            {
-                Debug.LogError("InteractManagerのPlayerBody、TargetNameText、TargetCanvasを設定してください。", this);
-                return;
-            }
-
-            CanvasRectTransform = TargetCanvas.GetComponent<RectTransform>();
-            TargetNameText.text = string.Empty;
-
-            //CanvasのRenderModeに応じてカメラを取得
-            UICamera =
-                TargetCanvas.renderMode == RenderMode.ScreenSpaceOverlay
-                ? null
-                : TargetCanvas.worldCamera;
+            DetectTarget();
         }
 
-        private void FixedUpdate()
-        {
-            InteractableDetector();
-
-        }
-        /// <summary>
-        /// ミシンや洗濯機に触れるかどうかを表示する関数
-        /// </summary>
-        void InteractableDetector()
-        {
-            obj = DotJudge.GetObj(PlayerBody, range);
-            Otherobj = obj != null ? obj.GetComponent<OtherObject>() : null;
-            TargetNameText.text = Otherobj != null ? obj.name : string.Empty;
-            UpdateUIPosition(TargetList);
-        }
 
         /// <summary>
-        /// ミシンや洗濯機に触れてかのイベント
+        /// 対象オブジェクトの検出しイベント登録
         /// </summary>
-        public void OnEvent()
+        private void DetectTarget()
         {
-            switch (Otherobj)
-            {
-                case ChestObject chestObject://タンス
-                    // 服を取り出しましたなどのテキスト表示
-                    break;
-                case Delivery delivery://納品
-                    // 何かの処理
-                    break;
-                case Desk desk://机にふれたとき
-                    // 何かの処理
-                    break;
-                case WashingMachine washingMachine://洗濯機
-                    // 10秒放置
-                    break;
-                case TrashBox trashBox://ゴミ箱
-                    // 服を破棄した際の減点数を表示
-                    break;
-                case Valve valve://バルブ
-                    // どのシャワーを触れているかをアウトライン表示
-                    break;
-                default:
-                    Debug.LogWarning("Unknown OtherObject type: " + Otherobj.GetType().Name);
-                    break;
-            }
+            if (Detector == null) return;
+
+            OtherObject detected = Detector.Detect();
+
+            // 対象が変わっていない場合
+            if (CurrentTarget == detected) return;
+
+            CurrentTarget = detected;
+
+            // 対象変更を通知
+            OnTargetChanged?.Invoke(CurrentTarget);
         }
 
+
         /// <summary>
-        /// 座標変換関数
+        /// インタラクト対象の種類を取得
         /// </summary>
-        void UpdateUIPosition(WorldToUIData target)
+        public InteractType GetInteractType(OtherObject target)
         {
-            if (target.TargetObject == null || target.TargetRectTransform == null) return;
+            if (target == null) return InteractType.None;
 
-            //ゲームオブジェクトのワールド座標を取得し、オフセットを加える
-            Vector3 worldPosition = target.TargetObject.position + Vector3.up * target.OffSet.y + Vector3.right * target.OffSet.x;
-
-            //ゲームオブジェクトのワールド座標をスクリーン座標に変換
-            Vector3 screenPosition = MainCamera.WorldToScreenPoint(worldPosition);
-
-            //スクリーン座標がカメラの前にあるかどうかを確認し、UIの表示・非表示を切り替える
-            if (screenPosition.z <= 0)
+            return target switch
             {
-                target.TargetRectTransform.gameObject.SetActive(false);
-            }
-            target.TargetRectTransform.gameObject.SetActive(true);
+                ChestObject => InteractType.Chest,
+                Delivery => InteractType.Delivery,
+                Desk => InteractType.Desk,
+                WashingMachine => InteractType.WashingMachine,
+                TrashBox => InteractType.TrashBox,
+                Valve => InteractType.Valve,
 
-            //スクリーン座標をCanvasのローカル座標に変換
-            if (RectTransformUtility.ScreenPointToLocalPointInRectangle
-            (CanvasRectTransform, screenPosition, UICamera, out Vector2 localPosition))
-            {
-                //UIの位置を更新
-                target.TargetRectTransform.anchoredPosition = localPosition;
-            }
+                _ => InteractType.None
+            };
         }
     }
 }
