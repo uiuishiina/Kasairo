@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 41fb046ba7294dd4baa6fefbb8da175f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 15.08
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 41fb046ba7294dd4baa6fefbb8da175f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -87,7 +87,7 @@ PrefabInstance:
     - target: {fileID: -3887185075125053422, guid: 41fb046ba7294dd4baa6fefbb8da175f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: c9c90ae4804ce0a47b3870ebfde0be3c, type: 2}
+      objectReference: {fileID: 2100000, guid: 91e6b4304c318aa48bcc9ee8a219e856, type: 2}
     - target: {fileID: 919132149155446097, guid: 41fb046ba7294dd4baa6fefbb8da175f, type: 3}
       propertyPath: m_Name
       value: unbrella_Paint

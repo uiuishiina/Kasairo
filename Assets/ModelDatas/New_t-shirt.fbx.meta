@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: lambert2
-    second: {fileID: 2100000, guid: a8c999ca8b7e79840a6f4844dc0aa5f5, type: 2}
+    second: {fileID: 2100000, guid: c9b8711644f719246bdc7b7a6a3cc2b0, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
