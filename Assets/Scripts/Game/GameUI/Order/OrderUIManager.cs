@@ -1,4 +1,5 @@
-using Assets.Scripts.Game.GameColor.Clothes;
+﻿using Assets.Scripts.Game.GameColor.Clothes;
+using Assets.Scripts.Game.GameSystem;
 using System;
 
 namespace Assets.Scripts.Game.GameUI.Order
@@ -6,7 +7,7 @@ namespace Assets.Scripts.Game.GameUI.Order
     /// <summary>
     /// 注文を管理するクラス
     /// </summary>
-    public class OrderManager
+    public class OrderUIManager
     {
 
         /// <summary>
@@ -20,6 +21,14 @@ namespace Assets.Scripts.Game.GameUI.Order
         /// </summary>
         public void Initialization()
         {
+            if (OrderManager.Instance == null) return;
+
+            for (int i = 0; i < OrderManager.Instance.GetOrderCount; i++)
+            {
+                RemoveOrder(0);
+            }
+
+            OrderManager.Instance.Initialized();
 
         }
 

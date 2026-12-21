@@ -519,7 +519,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b392e369ae35ca540a763b8d249a66b0, type: 3}
   RatingCharactor: {fileID: 418244519429525321}
   TitleButton: {fileID: 6699688532679688601}
-  StageSelect: {fileID: 5329423145357434595}
+  RestartSelect: {fileID: 5329423145357434595}
   TitleSceneName: Title
   StageSceneName: rr
   BadRating: 100
@@ -611,7 +611,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\u30B9\u30C6\u30FC\u30B8\u9078\u629E"
+  m_Text: "\u30EA\u30B9\u30BF\u30FC\u30C8"
 --- !u!1 &6141182399948340970
 GameObject:
   m_ObjectHideFlags: 0
@@ -874,7 +874,7 @@ GameObject:
   - component: {fileID: 4267914885261005975}
   - component: {fileID: 5329423145357434595}
   m_Layer: 5
-  m_Name: Stage_Button
+  m_Name: Restart_Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

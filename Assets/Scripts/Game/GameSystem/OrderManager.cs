@@ -1,4 +1,4 @@
-using Assets.Scripts.Game.GameColor;
+﻿using Assets.Scripts.Game.GameColor;
 using Assets.Scripts.Game.GameColor.Clothes;
 using Assets.Scripts.Game.GameUI;
 using Cysharp.Threading.Tasks;
@@ -40,7 +40,9 @@ namespace Assets.Scripts.Game.GameSystem
         /// <summary>
         /// 今のオーダー
         /// </summary>
-        private List<GameColor.Clothes.ClothData> OrderList = new(MaxOrder);
+        private List<ClothData> OrderList = new(MaxOrder);
+
+        public int GetOrderCount => OrderList.Count;
 
         //オーダーのキャンセルトークン
         private CancellationTokenSource OrderToken = null;
@@ -73,12 +75,6 @@ namespace Assets.Scripts.Game.GameSystem
         public void Initialized()
         {
             OrderList.Clear();
-            if(OrderToken != null )
-            {
-                OrderToken.Cancel();
-                OrderToken.Dispose();
-                OrderToken = null;
-            }
         }
 
         /// <summary>
@@ -155,7 +151,7 @@ namespace Assets.Scripts.Game.GameSystem
                     int score = 0;
                     switch (clothes.PaintedColor)
                     {
-                        case ColorState.Red: case ColorState.Blue: case ColorState.Yellow:
+                        case ColorState.None: case ColorState.Red: case ColorState.Blue: case ColorState.Yellow:
                             score = 100;
                             break;
                         case ColorState.Purple: case ColorState.Green: case ColorState.Orange:

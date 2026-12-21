@@ -8,7 +8,7 @@ namespace Assets.Scripts.Game.GameColor
     /// <summary>
     /// 服の所持状況
     /// </summary>
-    public class OwnedClothing : MonoBehaviour
+    public class OwnedClothing : MonoBehaviour, IReset
     {
         /// <summary>
         /// 服のデータを持つ変数
@@ -66,6 +66,34 @@ namespace Assets.Scripts.Game.GameColor
             EquippedUIManager.Instance.RightEquipped.ChangeClothes();
 
             return true;
+        }
+
+        /// <summary>
+        /// シャワーに入った時持っている服にシャワーの色を渡す
+        /// </summary>
+        /// <param name="showerColor">シャワーの色</param>
+        public void ShowerEnter(PrimaryColorState showerColor)
+        {
+            if (ownedClothes != null)
+            {
+                ownedClothes.PaintColor(showerColor);
+            }
+        }
+
+        public void ClearShower()
+        {
+            if (ownedClothes != null)
+            {
+                ownedClothes.PaintClear();
+            }
+        }
+
+        /// <summary>
+        /// 服の所持状態リセット用
+        /// </summary>
+        public void IReset()
+        {
+            RemoveClothing();
         }
     }
 }

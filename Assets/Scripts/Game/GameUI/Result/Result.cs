@@ -1,4 +1,4 @@
-using Assets.Scripts.Utility;
+﻿using Assets.Scripts.Utility;
 using Assets.Scripts.Utility.StaticObjects;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,8 +28,8 @@ namespace Assets.Scripts.Game.GameUI.Result
         [SerializeField, Tooltip("キャラクター表示用")]Image RatingCharactor;
 
         [Header("ボタン")]
-        [SerializeField,Tooltip("タイトルシーンへの遷移用ボタン")]Button TitleButton;//タイトルシーンへの遷移用
-        [SerializeField, Tooltip("ステージ選択シーンへの遷移用ボタン")] Button StageSelect;//ステージ選択シーンへの遷移
+        [SerializeField,Tooltip("タイトルシーンへの遷移用ボタン")] Button TitleButton;//タイトルシーンへの遷移用
+        [SerializeField, Tooltip("ステージ選択シーンへの遷移用ボタン")] Button RestartSelect;//ステージ選択シーンへの遷移
 
         [Header("シーン名")]
         [SerializeField,Tooltip("タイトルシーンの名前")] string TitleSceneName;
@@ -70,15 +70,14 @@ namespace Assets.Scripts.Game.GameUI.Result
         private void OnEnable()
         {
             TitleButton.onClick.AddListener(() => SceneTransition.Instance_.Load(TitleSceneName));
-            StageSelect.onClick.AddListener(() => StaticSceneManager.Instance_.LoadScene(StageSceneName));
+            RestartSelect.onClick.AddListener(() => Restert());
 
         }
 
         private void OnDisable()
         {
             TitleButton.onClick.RemoveAllListeners();
-            StageSelect.onClick.RemoveAllListeners();
-
+            RestartSelect.onClick.RemoveAllListeners();
         }
 
         /// <summary>
@@ -152,6 +151,14 @@ namespace Assets.Scripts.Game.GameUI.Result
                     RatingImage[i].rectTransform.localScale = new Vector3(1f, 1f, 1f);
                 }
             }
+        }
+        
+        /// <summary>
+        /// ステージを再挑戦
+        /// </summary>
+        void Restert()
+        {
+            SceneTransition.Instance_.SimpleFade();
         }
     }
 }

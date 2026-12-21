@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Assets.Scripts.Game.GameColor.Clothes;
@@ -86,6 +86,12 @@ namespace Assets.Scripts.Game.GameUI.Order
         {
             if (orderNumber < 0 || orderNumber >= ViewBox.childCount)
                 Debug.LogError($"{gameObject.name} で配列外の申請を受けた", this);
+
+            //表示されていなければ飛ばす
+            if (!UsingImage[orderNumber].gameObject.activeSelf)
+            {
+                return;
+            }
 
             UsingImage[orderNumber].gameObject.SetActive(false);
 

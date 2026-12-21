@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Assets.Scripts.Game.GameUI.Score
 {
@@ -25,7 +25,11 @@ namespace Assets.Scripts.Game.GameUI.Score
         /// <summary>
         /// スコアの初期化
         /// </summary>
-        public void Initialization() => ScorePoint = 0;
+        public void Initialization()
+        {
+            ScorePoint = 0;
+            ScoreChangeEvent?.Invoke(ScorePoint);
+        }
 
         /// <summary>
         /// スコアの加算
