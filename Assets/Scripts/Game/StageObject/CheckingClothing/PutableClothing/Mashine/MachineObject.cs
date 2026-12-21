@@ -1,4 +1,4 @@
-using Assets.Scripts.Game.GameColor;
+ï»¿using Assets.Scripts.Game.GameColor;
 using Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingObject;
 using Assets.Scripts.Utility;
 using UnityEngine;
@@ -6,11 +6,11 @@ using UnityEngine;
 namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashine
 {
     /// <summary>
-    /// OtherObject‚ğŒp³‚µ‚½Aƒ~ƒVƒ“‚âô‘ó‹@‚É‹¤’Ê‚µ‚½•Ï”‚âŠÖ”‚ğ‚Ü‚Æ‚ß‚½ƒNƒ‰ƒX
+    /// OtherObjectã‚’ç¶™æ‰¿ã—ãŸã€ãƒŸã‚·ãƒ³ã‚„æ´—æ¿¯æ©Ÿã«å…±é€šã—ãŸå¤‰æ•°ã‚„é–¢æ•°ã‚’ã¾ã¨ã‚ãŸã‚¯ãƒ©ã‚¹
     /// </summary>
     public class MachineObject : PutableClothingObject
     {
-        //‹@ŠB‚ğg‚Á‚½‚Æ‚«‚ÌƒN[ƒ‹ƒ^ƒCƒ€
+        //æ©Ÿæ¢°ã‚’ä½¿ã£ãŸã¨ãã®ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ 
         [SerializeField]
         protected float CoolTime = 10.0f;
         [SerializeField]
@@ -21,46 +21,46 @@ namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashi
             IsMustFront = true;
         }
         /// <summary>
-        /// ‹@ŠB‚ÌƒIƒuƒWƒFƒNƒg‚ªƒN[ƒ‹ƒ^ƒCƒ€’†‚©‚ğ”»’è‚·‚éŠÖ”
+        /// æ©Ÿæ¢°ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ ä¸­ã‹ã‚’åˆ¤å®šã™ã‚‹é–¢æ•°
         /// </summary>
-        /// <returns>g‚¦‚é‚©‚Ç‚¤‚©(‚Ü‚¾g‚¦‚È‚¢‚È‚çtrueA‚à‚¤g‚¦‚é‚È‚çfalse)</returns>
+        /// <returns>ä½¿ãˆã‚‹ã‹ã©ã†ã‹(ã¾ã ä½¿ãˆãªã„ãªã‚‰trueã€ã‚‚ã†ä½¿ãˆã‚‹ãªã‚‰false)</returns>
         protected bool IsCool()
         {
             return Time > 0;
         }
 
         /// <summary>
-        /// Player‚ªˆß—Ş‚ğ‹@ŠBƒIƒuƒWƒFƒNƒg‚É“ü‚ê‚½uŠÔ‚ÉƒN[ƒ‹ƒ^ƒCƒ€’†‚É‚·‚é
+        /// PlayerãŒè¡£é¡ã‚’æ©Ÿæ¢°ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«å…¥ã‚ŒãŸç¬é–“ã«ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ ä¸­ã«ã™ã‚‹
         /// </summary>
         protected void ApplyCoolTime()
         {
-            //ƒN[ƒ‹ƒ^ƒCƒ€‚ğI‚¦‚Ä‚¢‚é‚È‚çƒN[ƒ‹ƒ^ƒCƒ€‚ğİ‚¯‚é
+            //ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ ã‚’çµ‚ãˆã¦ã„ã‚‹ãªã‚‰ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ ã‚’è¨­ã‘ã‚‹
             if (!IsCool()) Time = CoolTime;
         }
         /// <summary>
-        /// ‹@ŠBƒIƒuƒWƒFƒNƒg‚Ì‹¤’Êˆ—(player‚ªˆß—Ş‚ğ’u‚¢‚½‚èæ‚Á‚½‚è‚·‚é)
+        /// æ©Ÿæ¢°ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®å…±é€šå‡¦ç†(playerãŒè¡£é¡ã‚’ç½®ã„ãŸã‚Šå–ã£ãŸã‚Šã™ã‚‹)
         /// </summary>
         /// <param name="ownedClothing"></param>
         public override void ObjectAction(OwnedClothing ownedClothing)
         {
-            //‹@ŠBƒIƒuƒWƒFƒNƒg‘¤‚ªˆß—Ş‚ğ‚Á‚Ä‚¢‚é‚©‚Ç‚¤‚©
+            //æ©Ÿæ¢°ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆå´ãŒè¡£é¡ã‚’æŒã£ã¦ã„ã‚‹ã‹ã©ã†ã‹
             if (HasClothes())
             {
-                //player‚ªˆß—Ş‚ğ‚Á‚Ä‚¢‚é‚©‚Ç‚¤‚©(‚Á‚Ä‚¢‚È‚¢‚È‚çˆ—‚·‚é)
+                //playerãŒè¡£é¡ã‚’æŒã£ã¦ã„ã‚‹ã‹ã©ã†ã‹(æŒã£ã¦ã„ãªã„ãªã‚‰å‡¦ç†ã™ã‚‹)
                 if (!Check(ownedClothing))
                 {
-                    //player‚ª‹@ŠBƒIƒuƒWƒFƒNƒg‚©‚çˆß—Ş‚ğæ‚é
+                    //playerãŒæ©Ÿæ¢°ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‹ã‚‰è¡£é¡ã‚’å–ã‚‹
                     GetCloth(ownedClothing);
                 }
             }
             else
             {
-                //player‚ªˆß—Ş‚ğ‚Á‚Ä‚¢‚é‚©‚Ç‚¤‚©(‚Á‚Ä‚¢‚é‚È‚çˆ—‚·‚é)
+                //playerãŒè¡£é¡ã‚’æŒã£ã¦ã„ã‚‹ã‹ã©ã†ã‹(æŒã£ã¦ã„ã‚‹ãªã‚‰å‡¦ç†ã™ã‚‹)
                 if (Check(ownedClothing))
                 {
-                    //‹@ŠBƒIƒuƒWƒFƒNƒg‚ÉƒN[ƒ‹ƒ^ƒCƒ€‚ğİ‚¯‚é
+                    //æ©Ÿæ¢°ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ ã‚’è¨­ã‘ã‚‹
                     ApplyCoolTime();
-                    //player‚ª‹@ŠBƒIƒuƒWƒFƒNƒg‚Éˆß—Ş‚ğ’u‚­
+                    //playerãŒæ©Ÿæ¢°ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã«è¡£é¡ã‚’ç½®ã
                     PutCloth(ownedClothing);
                 }
             }
@@ -68,7 +68,7 @@ namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashi
 
         private void Update()
         {
-            //ƒN[ƒ‹ƒ^ƒCƒ€‚ª0‚ğ‰º‰ñ‚ç‚È‚¢‚æ‚¤‚É‚·‚é
+            //ã‚¯ãƒ¼ãƒ«ã‚¿ã‚¤ãƒ ãŒ0ã‚’ä¸‹å›ã‚‰ãªã„ã‚ˆã†ã«ã™ã‚‹
             if (Time <= 0)
             {
                 Time = 0;
@@ -77,6 +77,13 @@ namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashi
             {
                 Time -= GameTime.DeltaTime;
             }
+        }
+
+        public override void IReset()
+        {
+            base.IReset();
+
+            Time = 0;
         }
     }
 }

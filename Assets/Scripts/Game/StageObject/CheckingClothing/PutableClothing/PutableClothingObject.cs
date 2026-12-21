@@ -1,13 +1,12 @@
-using Assets.Scripts.Game.GameColor;
+ï»¿using Assets.Scripts.Game.GameColor;
 using Assets.Scripts.Game.StageObject.CheckingClothing;
-using UnityEngine;
 
 namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingObject
 {
     /// <summary>
-    /// CheckClothingObject‚ğŒp³‚µ‚½Aˆß—Ş‚ğ’u‚­A‚Ü‚½‚Í“ü‚ê‚½‚èAˆß—Ş‚ğæ‚èo‚·ƒNƒ‰ƒX‚ÌeƒNƒ‰ƒX
+    /// CheckClothingObjectã‚’ç¶™æ‰¿ã—ãŸã€è¡£é¡ã‚’ç½®ãã€ã¾ãŸã¯å…¥ã‚ŒãŸã‚Šã€è¡£é¡ã‚’å–ã‚Šå‡ºã™ã‚¯ãƒ©ã‚¹ã®è¦ªã‚¯ãƒ©ã‚¹
     /// </summary>
-    public class PutableClothingObject : CheckClothingObject
+    public class PutableClothingObject : CheckClothingObject, IReset
     {
         protected ClothesModel Model;
 
@@ -16,7 +15,7 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
             IsMustFront = false;
         }
         /// <summary>
-        /// •ŠŠm”FŠÖ”
+        /// æœæ‰€æŒç¢ºèªé–¢æ•°
         /// </summary>
         /// <returns></returns>
         protected bool HasClothes()
@@ -25,15 +24,13 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         }
 
         /// <summary>
-        /// •İ’uŠÖ”
+        /// æœè¨­ç½®é–¢æ•°
         /// </summary>
         /// <param name="ownedClothing"></param>
         /// <returns></returns>
         protected bool PutCloth(OwnedClothing ownedClothing)
         {
-            Model = ownedClothing.Model;//player‚ªˆß—Ş‚ğ“n‚·
-
-            Debug.Log("ˆß—Ş‚ğ’u‚¢‚½");
+            Model = ownedClothing.Model;//playerãŒè¡£é¡ã‚’æ¸¡ã™
 
             ownedClothing.RemoveClothing();
 
@@ -41,24 +38,24 @@ namespace Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingOb
         }
 
         /// <summary>
-        /// •æ“¾ŠÖ”
+        /// æœå–å¾—é–¢æ•°
         /// </summary>
         /// <param name="ownedClothing"></param>
         /// <returns></returns>
         protected bool GetCloth(OwnedClothing ownedClothing)
         {
-            //player‚Éˆß—Ş‚ª‚È‚­‚ÄAŠ‚ÂŠ÷‚âƒ~ƒVƒ“Aô‘ó‹@‚Éˆß—Ş‚ª‚ ‚é
+            //playerã«è¡£é¡ãŒãªãã¦ã€ä¸”ã¤æœºã‚„ãƒŸã‚·ãƒ³ã€æ´—æ¿¯æ©Ÿã«è¡£é¡ãŒã‚ã‚‹æ™‚
 
-            Debug.Log("ˆß—Ş‚ğæ‚Á‚½");
-
-            ownedClothing.AddClothing(Model);//player‚Éˆß—Ş‚ğ“n‚·
+            ownedClothing.AddClothing(Model);//playerã«è¡£é¡ã‚’æ¸¡ã™
 
             Model = null;
-
-            Debug.Log(Model);
 
             return true;
         }
 
+        public virtual void IReset()
+        {
+            Model = null;
+        }
     }
 }

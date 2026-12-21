@@ -1,4 +1,4 @@
-using Assets.Scripts.Game.GameSystem;
+ï»¿using Assets.Scripts.Game.GameSystem;
 using Assets.Scripts.Utility.StaticObjects;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,21 +7,27 @@ using UnityEngine.UI;
 namespace Assets.Scripts.Utility
 {
     /// <summary>
-    /// ƒV[ƒ“‚ğØ‚è‘Ö‚¦‚é‚½‚ß‚ÌƒNƒ‰ƒX
+    /// ã‚·ãƒ¼ãƒ³ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹ãŸã‚ã®ã‚¯ãƒ©ã‚¹
     /// </summary>
+    [RequireComponent(typeof(Animator))]
     public class SceneTransition : StaticObject<SceneTransition>
     {
         /// <summary>
-        /// ƒtƒF[ƒh‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+        /// ãƒ•ã‚§ãƒ¼ãƒ‰ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
         /// </summary>
-        Animator Animator;
+        [SerializeField, HideInInspector] Animator Animator;
 
         /// <summary>
-        /// “Ç‚İ‚İ‚½‚¢ƒV[ƒ“‚Ì–¼‘O
+        /// èª­ã¿è¾¼ã¿ãŸã„ã‚·ãƒ¼ãƒ³ã®åå‰
         /// </summary>
         string SceneName;
 
         bool load = false;
+
+        private void OnValidate()
+        {
+            Animator = GetComponent<Animator>();
+        }
 
         void Start()
         {
@@ -37,25 +43,25 @@ namespace Assets.Scripts.Utility
             }
             if (TryGetComponent(out Animator))
 
-                FadeIn();
+            FadeIn();
         }
 
 
         /// <summary>
-        /// ƒtƒF[ƒhƒCƒ“‚·‚éŠÖ”
+        /// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ã™ã‚‹é–¢æ•°
         /// </summary>
         void FadeIn() => Animator?.Play("FadeIn", 0);
 
 
         /// <summary>
-        /// ƒtƒF[ƒhƒAƒEƒg‚·‚éŠÖ”
+        /// ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¢ã‚¦ãƒˆã™ã‚‹é–¢æ•°
         /// </summary>
         void FadeOut() => Animator?.Play("FadeOut", 0);
 
         /// <summary>
-        /// –¼‘O‚ÅƒV[ƒ“‚ğƒ[ƒh‚·‚éŠÖ”
+        /// åå‰ã§ã‚·ãƒ¼ãƒ³ã‚’ãƒ­ãƒ¼ãƒ‰ã™ã‚‹é–¢æ•°
         /// </summary>
-        /// <param name="sceneName">“Ç‚İ‚İ‚½‚¢ƒV[ƒ“‚Ì–¼‘O</param>
+        /// <param name="sceneName">èª­ã¿è¾¼ã¿ãŸã„ã‚·ãƒ¼ãƒ³ã®åå‰</param>
         public void Load(string sceneName)
         {
             SceneName = sceneName;
@@ -63,7 +69,7 @@ namespace Assets.Scripts.Utility
         }
 
         /// <summary>
-        /// ƒAƒjƒ[ƒVƒ‡ƒ“‚ÅŒÄ‚Î‚ê‚éƒV[ƒ“ƒ[ƒhŠÖ”
+        /// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã§å‘¼ã°ã‚Œã‚‹ã‚·ãƒ¼ãƒ³ãƒ­ãƒ¼ãƒ‰é–¢æ•°
         /// </summary>
         public void LoadScene()
         {
@@ -71,10 +77,21 @@ namespace Assets.Scripts.Utility
             {
                 SceneManager.LoadScene(SceneName); 
             }
+            else
+            {
+                FadeIn();
+                //ã‚²ãƒ¼ãƒ ã®ã‚·ãƒ¼ãƒ³ã§ã®ã¿æœ‰åŠ¹
+                if (GameManager.Instance == null)
+                {
+                    return;
+                }
+
+                GameManager.Instance.ReStart();
+            }
         }
 
         /// <summary>
-        /// ƒV[ƒ“‚ªØ‚è‘Ö‚í‚Á‚½
+        /// ã‚·ãƒ¼ãƒ³ãŒåˆ‡ã‚Šæ›¿ã‚ã£ãŸ
         /// </summary>
         /// <param name="scene"></param>
         /// <param name="mode"></param>
@@ -86,20 +103,20 @@ namespace Assets.Scripts.Utility
         }
 
         /// <summary>
-        /// ƒtƒF[ƒh‚¾‚¯‚³‚¹‚é
+        /// ãƒ•ã‚§ãƒ¼ãƒ‰ã ã‘ã•ã›ã‚‹
         /// </summary>
         public void SimpleFade()
         {
             load = false;
-            FadeIn();
+            FadeOut();
         }
 
         /// <summary>
-        /// ƒQ[ƒ€‚ÌŠJn@ƒtƒF[ƒhƒCƒ“‚ªI‚í‚Á‚½‚çŒÄ‚Î‚ê‚é
+        /// ã‚²ãƒ¼ãƒ ã®é–‹å§‹ã€€ãƒ•ã‚§ãƒ¼ãƒ‰ã‚¤ãƒ³ãŒçµ‚ã‚ã£ãŸã‚‰å‘¼ã°ã‚Œã‚‹
         /// </summary>
         public void StartEvent()
         {
-            //ƒQ[ƒ€‚ÌƒV[ƒ“‚Å‚Ì‚İ—LŒø
+            //ã‚²ãƒ¼ãƒ ã®ã‚·ãƒ¼ãƒ³ã§ã®ã¿æœ‰åŠ¹
             if(GameManager.Instance == null)
             {
                 return;

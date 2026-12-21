@@ -8,7 +8,7 @@ namespace Assets.Scripts.Game.GameColor
     /// <summary>
     /// 服の所持状況
     /// </summary>
-    public class OwnedClothing : MonoBehaviour
+    public class OwnedClothing : MonoBehaviour, IReset
     {
         /// <summary>
         /// 服のデータを持つ変数
@@ -89,6 +89,14 @@ namespace Assets.Scripts.Game.GameColor
             {
                 ownedClothes.PaintClear();
             }
+        }
+
+        /// <summary>
+        /// 服の所持状態リセット用
+        /// </summary>
+        public void IReset()
+        {
+            RemoveClothing();
         }
     }
 }

@@ -1,4 +1,4 @@
-using Assets.Scripts.Utility.StaticObjects;
+﻿using Assets.Scripts.Utility.StaticObjects;
 
 namespace Assets.Scripts.Game.GameUI
 {
@@ -14,7 +14,7 @@ namespace Assets.Scripts.Game.GameUI
         /// <summary>
         /// オーダーのマネージャー
         /// </summary>
-        public Order.OrderManager OrderManager { get; private set; } = new Order.OrderManager();
+        public Order.OrderUIManager OrderManager { get; private set; } = new Order.OrderUIManager();
         /// <summary>
         /// タイマーのマネージャー
         /// </summary>

@@ -1,7 +1,10 @@
-using Assets.Scripts.Game.GameUI;
+﻿using Assets.Scripts.Game.GameUI;
 using Assets.Scripts.Game.GameUI.Result;
+using Assets.Scripts.Utility.StaticObjects;
 using Cysharp.Threading.Tasks;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using UnityEngine;
 
@@ -64,6 +67,8 @@ namespace Assets.Scripts.Game.GameSystem
             //中途リアルなど　一枚挟むが進ませない
             await UniTask.WaitWhile(() => Display);
 
+            StaticInputManager.Instance_.ChangeActionMap(MapName.Player);
+
             //開始前の準備
             PreparationToken = new CancellationTokenSource();
             await TimerAsync(PreparationTime, PreparationToken.Token);
@@ -81,6 +86,9 @@ namespace Assets.Scripts.Game.GameSystem
             OrderManager.Instance.StopOrder();
 
             //リザルトの表示
+
+            StaticInputManager.Instance_.ChangeActionMap(MapName.UI);
+
             Result.Instance.gameObject.SetActive(true);
             Result.Instance.ShowResult();//リザルトの表示
         }
@@ -119,7 +127,15 @@ namespace Assets.Scripts.Game.GameSystem
 
         public void ReStart()
         {
+            //リザルトの表示
+            Start();
 
+            //その他、リセットをする
+            IEnumerable<IReset> resets = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<IReset>();
+            foreach(IReset reset in resets)
+            {
+                reset.IReset();
+            }
         }
     }
 }

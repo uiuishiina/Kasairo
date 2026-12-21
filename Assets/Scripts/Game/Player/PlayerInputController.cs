@@ -10,7 +10,7 @@ namespace Assets.Scripts.Game.Player
     /// </summary>
     /// RequireComponentで必要なコンポーネントが付くようにしてある
     [RequireComponent(typeof(Collider), (typeof(Rigidbody)))]
-    public class PlayerInputController : MonoBehaviour
+    public class PlayerInputController : MonoBehaviour, IReset
     {
         [SerializeField] float PlayerRange = 5.0f;
 
@@ -33,6 +33,14 @@ namespace Assets.Scripts.Game.Player
         PlayerMoveInput MoveInput;
 
         Umbrella UmbrellaInput;
+
+        [SerializeField, HideInInspector] Vector3 resetPos = Vector3.zero;
+
+        private void OnValidate()
+        {
+            resetPos = transform.position;
+        }
+
         private void Start()
         {
             //InputActionの取得
@@ -107,6 +115,14 @@ namespace Assets.Scripts.Game.Player
         void FixedUpdate()
         {
             MoveInput.Move(InputVer);
+        }
+
+        /// <summary>
+        /// Playerの初期位置リセット用
+        /// </summary>
+        public void IReset()
+        {
+            transform.position = resetPos;
         }
     }
 }

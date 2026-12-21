@@ -3,7 +3,7 @@
 
 namespace Assets.Scripts.Game.GameColor.Shower
 {
-    public class ShowerStatus : MonoBehaviour
+    public class ShowerStatus : MonoBehaviour, IReset
     {
         //  シャワーの色
         [SerializeField] private PrimaryColorState ShowerColor = PrimaryColorState.Red;
@@ -28,6 +28,30 @@ namespace Assets.Scripts.Game.GameColor.Shower
         /// シャワーの色の順番の読み取り専用プロパティ
         /// </summary>
         public PrimaryColorState[] GetCycleColorList => CycleColorList;
+
+        //初期設定保持用
+        private PrimaryColorState ResetColor;
+        private bool ResetShower;
+
+        private void Awake()
+        {
+            ResetColor = ShowerColor;
+            ResetShower = IsShower;
+        }
+
+        void Start()
+        {
+            IReset();
+        }
+
+        /// <summary>
+        /// シャワーのリセット用
+        /// </summary>
+        public void IReset()
+        {
+            ShowerColor = ResetColor;
+            IsShower = ResetShower;
+        }
 
         /// <summary>
         /// シャワーの色をShowerクラスから変える用の関数

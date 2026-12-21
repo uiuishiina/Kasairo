@@ -1,5 +1,4 @@
 ﻿using Assets.Scripts.Game.GameColor;
-using UnityEngine;
 
 namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashine
 {
