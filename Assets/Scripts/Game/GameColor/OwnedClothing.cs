@@ -47,9 +47,6 @@ namespace Assets.Scripts.Game.GameColor
 
             ownedClothes = newClothes;
 
-            //  マテリアル上書き
-            _clothesRenderer.material = ownedClothes.Marerial;
-
             EquippedUIManager.Instance.RightEquipped.ChangeClothes(OwnedClothes);
 
             return true;
@@ -69,26 +66,6 @@ namespace Assets.Scripts.Game.GameColor
             EquippedUIManager.Instance.RightEquipped.ChangeClothes();
 
             return true;
-        }
-
-        /// <summary>
-        /// シャワーに入った時持っている服にシャワーの色を渡す
-        /// </summary>
-        /// <param name="showerColor">シャワーの色</param>
-        public void ShowerEnter(PrimaryColorState showerColor)
-        {
-            if (ownedClothes != null)
-            {
-                ownedClothes.PaintColor(showerColor);
-            }
-        }
-
-        public void ClearShower()
-        {
-            if (ownedClothes != null)
-            {
-                ownedClothes.PaintClear();
-            }
         }
     }
 }

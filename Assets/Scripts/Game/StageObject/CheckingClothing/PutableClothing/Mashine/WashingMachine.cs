@@ -19,12 +19,6 @@ namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashi
 
             //上書きする前のObjectAction処理を実行させる
             base.ObjectAction(ownedClothing);
-
-            //機械オブジェクト側が衣類を持っているかどうかを判定する
-            if (Model == null) return;
-
-            //マテリアルの色をNoneにする
-            Model.PaintClear();
         }
     }
 }

@@ -75,18 +75,9 @@ public class PlayerBody : MonoBehaviour
             if (!isshower) return;
 
             PrimaryColorState color = shower.CurrentColor;
-
-            if (color == PrimaryColorState.None)
-            {
-                //Noneなら白くする
-                Clothing.ClearShower();
-            }
-            else
-            {
-                //Noneでなければシャワーの色を衣類に反映させる
-                Clothing.ShowerEnter(color);
-            }
         }
+
+        Debug.Log("シャワーに浴びた");
     }
 
     void OnTriggerStay(Collider other)
@@ -110,18 +101,6 @@ public class PlayerBody : MonoBehaviour
         particle.RemoveLayerMask(LayerMaskNum);
 
         PrimaryColorState color = shower.CurrentColor;
-
-        if (color == PrimaryColorState.None)
-        {
-            //Noneなら白くする
-            Clothing.ClearShower();
-        }
-        else
-        {
-            //Noneでなければシャワーの色を衣類に反映させる
-            Clothing.ShowerEnter(color);
-        }
-
         //移動速度が下がる時間が上限を上回らないようにする
         if (DebuffTime >= LimitDebuffTime)
         {
