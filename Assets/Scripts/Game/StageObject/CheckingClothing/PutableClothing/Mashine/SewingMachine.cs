@@ -30,7 +30,7 @@ namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashi
                 if (!Check(ownedClothing))
                 {
                     GameColor.Clothes.ClothData cloth = new GameColor.Clothes.ClothData(state_, type_);
-                    ClothesModel model = new ClothesModel(_material, cloth);
+                    ClothesModel model = new ClothesModel(cloth);
                     //playerが機械オブジェクトから衣類を取る
                     ownedClothing.AddClothing(model);
                 }
@@ -49,9 +49,6 @@ namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing.Mashi
 
             //機械オブジェクト側が衣類を持っているかどうかを判定する
             if (Model == null) return;
-
-            //マテリアルの色をNoneにする
-            Model.PaintClear();
         }
     }
 }

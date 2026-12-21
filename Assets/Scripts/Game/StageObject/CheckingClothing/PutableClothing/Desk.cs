@@ -1,5 +1,6 @@
 using Assets.Scripts.Game.GameColor;
 using Assets.Scripts.Game.OtherGameObject.CheckingClothing.PutableClothingObject;
+using System.Diagnostics;
 
 namespace Assets.Scripts.Game.StageObject.CheckingClothing.PutableClothing
 {

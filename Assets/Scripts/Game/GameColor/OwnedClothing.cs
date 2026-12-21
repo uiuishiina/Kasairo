@@ -47,9 +47,6 @@ namespace Assets.Scripts.Game.GameColor
 
             ownedClothes = newClothes;
 
-            //  マテリアル上書き
-            _clothesRenderer.material = ownedClothes.Marerial;
-
             EquippedUIManager.Instance.RightEquipped.ChangeClothes(OwnedClothes);
 
             return true;
