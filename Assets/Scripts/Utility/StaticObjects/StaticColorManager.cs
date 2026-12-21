@@ -1,6 +1,7 @@
-﻿using UnityEngine;
+﻿using Assets.Scripts.Game.GameColor;
+using UnityEngine;
 
-namespace Assets.Scripts.StaticObject
+namespace Assets.Scripts.Utility.StaticObjects
 {
     /// <summary>
     /// GameSceneカラー設定クラス

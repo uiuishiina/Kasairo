@@ -1,3 +1,4 @@
+using Assets.Scripts.Game.GameColor.Clothes;
 using System;
 using System.Diagnostics;
 
@@ -11,13 +12,13 @@ namespace Assets.Scripts.Game.GameUI.Equipped.Right
         /// <summary>
         /// 所持衣類イベント
         /// </summary>
-        public Action<Clothes> ChangeEvent;
+        public Action<ClothData> ChangeEvent;
 
         /// <summary>
         /// 所持衣類表示を変える
         /// </summary>
         /// <param name="clothes">変更後の服 nullなら非表示</param>
-        public void ChangeClothes(Clothes clothes = null)
+        public void ChangeClothes(ClothData clothes = null)
         {
             ChangeEvent?.Invoke(clothes);
         }

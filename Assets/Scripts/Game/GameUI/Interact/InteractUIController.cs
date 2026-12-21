@@ -1,5 +1,5 @@
 using Assets.Scripts.Game.GameUI.Interact;
-using Assets.Scripts.Game.OtherGameObject;
+using Assets.Scripts.Game.StageObject;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -52,7 +52,7 @@ namespace Assets.Scripts.Game.GameUI.Interact
         private Dictionary<InteractType, InteractData> UIDataDictionary;
 
         // 現在の対象
-        private OtherObject CurrentTarget;
+        private IStageObject CurrentTarget;
 
 
         private void Awake()
@@ -123,7 +123,7 @@ namespace Assets.Scripts.Game.GameUI.Interact
         /// <summary>
         /// UIの表示内容の更新
         /// </summary>
-        private void UpdateInteractUI(OtherObject target)
+        private void UpdateInteractUI(IStageObject target)
         {
             CurrentTarget = target;
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Assets.Scripts.Audio
+namespace Assets.Scripts.Title.Audio
 {
     /// <summary>
     /// 音量調整用UIにアタッチするクラス

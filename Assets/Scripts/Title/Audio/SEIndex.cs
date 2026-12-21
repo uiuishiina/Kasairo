@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Assets.Scripts.Audio
+namespace Assets.Scripts.Title.Audio
 {
     public class SEIndex : MonoBehaviour
     {

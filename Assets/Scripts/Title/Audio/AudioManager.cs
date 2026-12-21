@@ -3,9 +3,9 @@ using UnityEngine.Audio;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using System.Threading.Tasks;
-using Assets.Scripts.StaticObject;
+using Assets.Scripts.Utility.StaticObjects;
 
-namespace Assets.Scripts.Audio
+namespace Assets.Scripts.Title.Audio
 {
     /// <summary>
     /// オーディオ管理

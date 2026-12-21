@@ -1,5 +1,6 @@
 using UnityEngine;
 using Assets.Scripts.Game.Player;
+using Assets.Scripts.Game.GameColor;
 public class Player : MonoBehaviour
 {
     PlayerInputController InputController;

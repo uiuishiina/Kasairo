@@ -1,10 +1,10 @@
- using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
 /// StaticObject用名前空間
 /// </summary>
-namespace Assets.Scripts.StaticObject
+namespace Assets.Scripts.Utility.StaticObjects
 {
     /// <summary>
     /// Factory生成用基底クラス

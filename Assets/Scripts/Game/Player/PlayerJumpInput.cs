@@ -1,8 +1,9 @@
-using Assets.Utility.Time;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 using UnityEngine;
-using Assets.Scripts.Game.OtherGameObject;
+using Assets.Scripts.Game.StageObject;
+using Assets.Scripts.Game.StageObject.CheckingClothing;
+using Assets.Scripts.Utility;
 /// <summary>
 /// player‚ª’i·‚ğ’µ‚Ñ‰z‚¦‚éˆ—‚ª‚ ‚éƒNƒ‰ƒX
 /// </summary>

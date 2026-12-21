@@ -1,3 +1,4 @@
+using Assets.Scripts.Game.GameColor.Clothes;
 using System;
 
 namespace Assets.Scripts.Game.GameUI.Order
@@ -11,7 +12,7 @@ namespace Assets.Scripts.Game.GameUI.Order
         /// <summary>
         /// 表示内容を変える事を伝えるイベント
         /// </summary>
-        public event Action<Clothes> AddOrderEvent = null;
+        public event Action<ClothData> AddOrderEvent = null;
         public event Action<int> RemoveOrderEvent = null;
 
         /// <summary>
@@ -26,7 +27,7 @@ namespace Assets.Scripts.Game.GameUI.Order
         /// UIにオーダーを追加申請
         /// </summary>
         /// <param name="material">表示したいマテリアル</param>
-        public void AddOrder(Clothes clothes)
+        public void AddOrder(ClothData clothes)
         {
             AddOrderEvent?.Invoke(clothes);
         }

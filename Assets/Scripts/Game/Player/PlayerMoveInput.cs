@@ -1,7 +1,7 @@
 ﻿using Assets.Scripts.Game.Player;
-using Assets.Utility.Time;
 using UnityEngine;
 using System.Collections;
+using Assets.Scripts.Utility;
 /// <summary>
 /// Playerの移動に関する処理があるクラス
 /// </summary>

@@ -1,4 +1,5 @@
-using Assets.Scripts.Game.OtherGameObject;
+using Assets.Scripts.Game.StageObject;
+using Assets.Scripts.Game.StageObject.CheckingClothing;
 using UnityEngine;
 
 
@@ -13,7 +14,7 @@ namespace Assets.Scripts.Game.GameUI.Interact
         [SerializeField, Header("プレイヤーの判定位置")] private Transform PlayerBody;
         [Header("判定距離")] private const float Range = 5.0f;
 
-        public OtherObject Detect()
+        public IStageObject Detect()
         {
             if (PlayerBody == null) return null;
 
@@ -21,7 +22,7 @@ namespace Assets.Scripts.Game.GameUI.Interact
 
             if (obj == null) return null;
 
-            return obj.GetComponentInParent<OtherObject>();
+            return obj.GetComponentInParent<IStageObject>();
         }
     }
 }

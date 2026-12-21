@@ -1,5 +1,5 @@
-using Assets.Scripts.StaticObject;
 using Assets.Scripts.Utility;
+using Assets.Scripts.Utility.StaticObjects;
 using UnityEngine;
 using UnityEngine.UI;
 

@@ -1,4 +1,6 @@
-using Assets.Utility.Time;
+using Assets.Scripts.Game.GameColor;
+using Assets.Scripts.Game.GameColor.Shower;
+using Assets.Scripts.Utility;
 using UnityEngine;
 [RequireComponent(typeof(OwnedClothing), typeof(Umbrella), typeof(PlayerMoveInput))]
 public class PlayerBody : MonoBehaviour

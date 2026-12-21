@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Assets.Scripts.Game.GameColor.Clothes;
+using Assets.Scripts.Game.GameColor;
 
 namespace Assets.Scripts.Game.GameUI.Order
 {
@@ -62,7 +64,7 @@ namespace Assets.Scripts.Game.GameUI.Order
         /// オーダー画像の渡す・表示
         /// </summary>
         /// <param name="orderNumber">表示したいマテリアル</param>
-        public void AddOrderImage(Clothes clothes)
+        public void AddOrderImage(GameColor.Clothes.ClothData clothes)
         {
             var useImage = StandByImage.Dequeue();
 
@@ -114,7 +116,7 @@ namespace Assets.Scripts.Game.GameUI.Order
         }
 
         //マテリアルの　服の種類・色のセット
-        private void EnableKeyword(Material material, Clothes clothes)
+        private void EnableKeyword(Material material, GameColor.Clothes.ClothData clothes)
         {
             //種類の設定
             switch(clothes.CurrentClothingType) {

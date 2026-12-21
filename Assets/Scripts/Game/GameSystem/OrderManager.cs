@@ -1,3 +1,5 @@
+using Assets.Scripts.Game.GameColor;
+using Assets.Scripts.Game.GameColor.Clothes;
 using Assets.Scripts.Game.GameUI;
 using Cysharp.Threading.Tasks;
 using System;
@@ -38,7 +40,7 @@ namespace Assets.Scripts.Game.GameSystem
         /// <summary>
         /// 今のオーダー
         /// </summary>
-        private List<Clothes> OrderList = new(MaxOrder);
+        private List<GameColor.Clothes.ClothData> OrderList = new(MaxOrder);
 
         //オーダーのキャンセルトークン
         private CancellationTokenSource OrderToken = null;
@@ -123,7 +125,7 @@ namespace Assets.Scripts.Game.GameSystem
         {
             if (OrderList.Count >= MaxOrder) return;
 
-            var newOrder = new Clothes(SetColor[RandomValue(SetColor.Count)], SetClothing[RandomValue(SetClothing.Count)]);
+            var newOrder = new GameColor.Clothes.ClothData(SetColor[RandomValue(SetColor.Count)], SetClothing[RandomValue(SetClothing.Count)]);
 
             GameUiManager.Instance_.OrderManager.AddOrder(newOrder);
 
@@ -144,7 +146,7 @@ namespace Assets.Scripts.Game.GameSystem
         /// 服の提出
         /// </summary>
         /// <param name="clothes">渡したい服のデータ</param>
-        public void Submission(Clothes clothes)
+        public void Submission(GameColor.Clothes.ClothData clothes)
         {
             for (int i = 0; i < OrderList.Count; i++)
             {

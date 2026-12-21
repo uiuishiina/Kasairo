@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-namespace Assets.Scripts.Audio
+namespace Assets.Scripts.Title.Audio
 {
     [CreateAssetMenu(fileName = "SoundDeta", menuName = "Scriptable Objects/SoundDeta")]
     public class SoundDeta : ScriptableObject

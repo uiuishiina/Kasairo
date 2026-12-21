@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// StaticObject用名前空間
 /// </summary>
-namespace Assets.Scripts.StaticObject
+namespace Assets.Scripts.Utility.StaticObjects
 {
     /// <summary>
     /// StaticObject生成クラス
